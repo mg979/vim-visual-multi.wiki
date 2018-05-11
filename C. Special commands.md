@@ -1,0 +1,55 @@
+<!-- vim-markdown-toc GFM -->
+
+* [Align](#align)
+* [Numbering](#numbering)
+* [Text transposition](#text-transposition)
+* [Text shifting](#text-shifting)
+
+<!-- vim-markdown-toc -->
+
+----------------------------------------
+
+### Align
+
+![Imgur](https://i.imgur.com/y4mR7Vt.gif)
+
+You can align regions in three different ways:
+
+* <kbd>M-a</kbd>: current regions will be collapsed, and realigned based on the line with the highest column number
+
+* <kbd>z<</kbd> (Align by characters): similar, but:
+    - you will be prompted for a specific character to align
+    - cursors don't need to sit on that character (but shouldn't be positioned after them)
+    - with *[count]*, you can align more characters (or instances of the same character) at once
+
+* <kbd>z></kbd> (Align by regex): as above, but you're prompted for a regex instead, and *[count]* isn't allowed
+
+----------------------------------------
+
+### Numbering
+
+![Imgur](https://i.imgur.com/K3MDnVH.gif)
+
+Adding to this, if in the expression start > stop, the order is reversed.
+
+----------------------------------------
+
+### Text transposition
+
+Mapping <kbd>C-t</kbd> is used for text transposition, of which there are two kinds:
+
+* *synched*: it requires an equal number of selections (min 2) in each line
+
+    ![Imgur](https://i.imgur.com/9JDaLBi.gif)
+
+* *unsynched*: it requires a minimum of two selections, their position will be cycled
+
+    ![Imgur](https://i.imgur.com/UQOCxyf.gif)
+
+----------------------------------------
+
+### Text shifting
+
+Mappings <kbd>M-S-⇦</kbd> / <kbd>M-S-⇨</kbd> is used for text shifting:
+
+![Imgur](https://i.imgur.com/Q7EF8YI.gif)
