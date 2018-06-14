@@ -4,6 +4,7 @@
 * [Numbering](#numbering)
 * [Text transposition](#text-transposition)
 * [Text shifting](#text-shifting)
+* [Case conversion](#case-conversion)
 
 <!-- vim-markdown-toc -->
 
@@ -50,6 +51,14 @@ Mapping <kbd>C-t</kbd> is used for text transposition, of which there are two ki
 
 ### Text shifting
 
-Mappings <kbd>M-S-⇦</kbd> / <kbd>M-S-⇨</kbd> is used for text shifting:
+Mappings <kbd>M-S-⇦</kbd> / <kbd>M-S-⇨</kbd> are used for text shifting:
 
 ![Imgur](https://i.imgur.com/Q7EF8YI.gif)
+
+----------------------------------------
+
+### Case conversion
+
+![Imgur](https://i.imgur.com/W6EP0dy.gif)
+
+Mapping <kbd>\c</kbd> calls a menu for case conversion. If called when in cursor mode, it will be run on `inner words`, and some methods won't work (eg. space -> snake). It uses functions from `vim-abolish` (it's not necessary to have it installed, though).

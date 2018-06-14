@@ -37,15 +37,13 @@ Remember that you can navigate cursors/regions with keys `{`, `}`.
 
 Stopping reindentation is necessary because vim does it by itself and will break the cursors, if you type something that matches `indentkeys`.
 
-Autoindentation is temporarily disabled in insert mode, but edited lines are automatically reindented when exiting insert mode. This should be avoided for specific filetypes or special buffers, though. If you have troubles with reindentation, alter one of these settings:
+Autoindentation is temporarily disabled in insert mode, but edited lines can be automatically reindented when exiting insert mode. This should be avoided for specific filetypes or special buffers, though. By default, autoreindentation is disabled, and you must reindent the lines by yourself. You can enable it globally or for single filetypes, or configure exclusions:
 
 |Setting|Default|Notes|
 |----------------------|----------------------|----------------------|
-|g:VM_reindent_all_filetypes|1|always reindent, except filetypes in g:VM_no_reindent_filetype|
+|g:VM_reindent_all_filetypes|0|always reindent, except filetypes in g:VM_no_reindent_filetype|
 |g:VM_reindent_filetype     |[]|always reindent these filetypes, even if setting above is 0|
-|g:VM_no_reindent_filetype  |['text']|never reindent these filetypes|
-
-If you disable autoreindentation for a filetype, then you must reindent the lines by yourself.
+|g:VM_no_reindent_filetype  |['text', 'markdown']|never reindent these filetypes|
 
 ----------------------------------------
 
@@ -77,10 +75,16 @@ By setting this, you can enable mappings that start with `s`, to start VM with:
 You can define __*custom aliases*__ that can be used in the [run ex-command](https://github.com/mg979/vim-visual-multi/wiki/B.-Run-commands-on-cursors#ex-commands) command line. Example:
 
 ```vim
-let g:VM_commands_aliases = {'+': "normal! \<C-a>", '-': "normal! \<C-d>"}
+let g:VM_commands_aliases = {'+': "normal! \<C-a>", '-': "normal! \<C-x>"}
 ```
 
-Then pressing + or - will run the whole command at cursors. Currently *[count]* isn't supported, though.
+Then pressing `zx` and `+` or `-` in the command line will run the whole command at cursors. A *[count]* can be given, but:
+
+```
+    3zx	-> Ex command? -> +			(this will work, running "normal! 3\<C-a>" at cursors)
+    zx	-> Ex command? -> normal! 3\<C-a>	(this will work, running "normal! 3\<C-a>" at cursors)
+    zx	-> Ex command? -> 3+			(this won't work, because alias "3+" isn't recognized)
+```
 
 ----------------------------------------
 

@@ -48,7 +48,7 @@ Special commands:
 | <kbd>M-a</kbd> |  Align cursors     |
 | <kbd>zz</kbd> / <kbd>Z</kbd>   |  Run (Last) Normal      |
 | <kbd>zv</kbd> / <kbd>zV</kbd>  |  Run (Last) Visual      |
-| <kbd>zq</kbd> / <kbd>C-z</kbd> |  Run (Last) Ex          |
+| <kbd>zx</kbd> / <kbd>C-z</kbd> |  Run (Last) Ex          |
 | <kbd>z@</kbd>  |  Run Macro       |
 | <kbd>z<</kbd> |  Align at cursors by character     |
 | <kbd>z></kbd> |  Align at cursors with regex     |

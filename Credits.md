@@ -1,0 +1,5 @@
+
+Bram Moolenaar for [Vim](https://www.vim.org/)  
+[Tim Pope](http://tpo.pe/) for [vim-abolish](https://github.com/tpope/vim-abolish) (VM is using some of its functions for case conversion)  
+[Wang Shidong](https://github.com/wsdjeg) for pointing me in the right direction for insert mode  
+[Yuri Bochkarev](https://github.com/balta2ar) for ideas and testing  

@@ -1,6 +1,3 @@
-![Imgur](https://i.imgur.com/nvXaV3O.gif)
-![Imgur](https://i.imgur.com/0hXfULF.gif)
-
 <!-- vim-markdown-toc GFM -->
 
 * [Mappings](#mappings)
@@ -29,35 +26,45 @@ Visual commands can only be run in extend mode. Other commands can be run in ext
 
 Most commands that you can run at regions start with <kbd>z</kbd>.  Mappings:
 
-|                |                  |
-|----------------|------------------|
-| <kbd>zz</kbd>  |  Run Normal      |
-| <kbd>zv</kbd>  |  Run Visual      |
-| <kbd>zq</kbd>  |  Run Ex          |
-| <kbd>z@</kbd>  |  Run Macro       |
-| <kbd>z.</kbd>  |  Run Dot         |
-| <kbd>Z</kbd>   |  Run Last Normal |
-| <kbd>zV</kbd>  |  Run Last Visual |
-| <kbd>C-z</kbd> |  Run Last Ex     |
+|		  |		     |
+|-----------------|------------------|
+| <kbd>zz</kbd>	  |  Run Normal      |
+| <kbd>zv</kbd>   |  Run Visual	     |
+| <kbd>zx</kbd>   |  Run Ex	     |
+| <kbd>z@</kbd>   |  Run Macro	     |
+| <kbd>z.</kbd>   |  Run Dot	     |
+| <kbd>Z</kbd>	  |  Run Last Normal |
+| <kbd>M-z</kbd>  |  Run Last Visual |
+| <kbd>C-z</kbd>  |  Run Last Ex     |
 
 
 ----------------------------------------
 
 #### Normal commands
 
+![Imgur](https://i.imgur.com/F1Mzybd.gif)
+
 Pressing <kbd>zz</kbd> you will be asked for a normal command to run. It can be any mapping you have defined, also from plugins. Mappings that include special key should be entered with <kbd>C-v</kbd> or <kbd>C-k</kbd> followed by the keypress. Pressing <kbd>Z</kbd> will repeat the last entered command.
+
+In the example I'm using `cr_` from [vim-abolish](https://github.com/tpope/vim-abolish), after having selected a pattern with `S-left`, created a visual selection and pressed `alt-j` to find occurrences inside of it, then press `zz` to run command on current regions/cursors. Instead of creating a visual selection + `alt-j`, I could have pressed `mip` (find operator: 'match in paragraph') to achieve the same effect.
+
+Note that if run from extend mode, regions are collapsed first, so the command will run as if executed at the start of the region (or at the end if you pressed `o` to invert facing). Pressing `be` to select the word, as it's show in the example, isn't necessary, but it would have been if you wanted to run a visual command instead (see below).
 
 ----------------------------------------
 
 #### Visual commands
 
-Pressing <kbd>zv</kbd> you will be asked for a visual command to run. Same remarks made for nomal commands apply. Press <kbd>zV</kbd> to repeat the last entered command.
+![Imgur](https://i.imgur.com/b6xldXH.gif)
+
+Pressing <kbd>zv</kbd> you will be asked for a visual command to run. Press <kbd>zV</kbd> to repeat the last entered command.
+
+Here I'm using `alt-ctrl-down` to create cursors, `}` to navigate to second cursor, `Q` to remove it, `e` to select until end of the word, finally `zv` and the vim-surround visual command to be run.
 
 ----------------------------------------
 
 #### Ex commands
 
-Pressing <kbd>zq</kbd> you will be asked for an ex command to run. Press <kbd>C-z</kbd> to repeat the last entered command.
+Pressing <kbd>zx</kbd> you will be asked for an ex command to run. Press <kbd>C-z</kbd> to repeat the last entered command. *[count]* is accepted.
 
 You can define [custom aliases](https://github.com/mg979/vim-visual-multi/wiki/X.-Customization#command-aliases)/[custom commands](https://github.com/mg979/vim-visual-multi/wiki/X.-Customization#command-commands) that can be used in this command line.
 
