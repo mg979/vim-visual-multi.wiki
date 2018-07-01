@@ -5,6 +5,7 @@
 * [Text transposition](#text-transposition)
 * [Text shifting](#text-shifting)
 * [Case conversion](#case-conversion)
+* [Replace pattern in regions](#replace-pattern-in-regions)
 
 <!-- vim-markdown-toc -->
 
@@ -61,4 +62,13 @@ Mappings <kbd>M-S-⇦</kbd> / <kbd>M-S-⇨</kbd> are used for text shifting:
 
 ![Imgur](https://i.imgur.com/W6EP0dy.gif)
 
-Mapping <kbd>\c</kbd> calls a menu for case conversion. If called when in cursor mode, it will be run on `inner words`, and some methods won't work (eg. space -> snake). It uses functions from `vim-abolish` (it's not necessary to have it installed, though).
+Mapping <kbd>\<leader>c</kbd> calls a menu for case conversion. If called when in cursor mode, it will be run on `inner words`, and some methods won't work (eg. space -> snake). It uses functions from `vim-abolish` (it's not necessary to have it installed, though).
+
+----------------------------------------
+
+### Replace pattern in regions
+
+Mapping is <kbd>R</kbd>, and it works in extend mode. You'll be asked for a pattern to replace, and its replacement, then the substitution will take place in all selected regions, leaving unselected text untouched.
+
+Note that you can also run an ex command at cursors with an `:s` command, but that would work on the whole lines where the cursors are placed, not only on the selected regions.
+

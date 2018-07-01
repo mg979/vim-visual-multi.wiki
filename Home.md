@@ -20,6 +20,27 @@ Extra features mimic some popular features of other editors, some of which only 
 
 ----------------------------------------
 
+### Master and test branches
+
+
+**Important**: The master branch is currently behind the [test branch](https://github.com/mg979/vim-visual-multi/tree/test). Many mappings in this wiki aren't up to date, or they diverge if you're using master or test branch. In the test branch, you can press <kbd>F1</kbd> after VM has started, to see what your current mappings are. This should make it easier use the plugin.
+
+To install VM with `vim-plug` using the test branch, add to your vimrc in the plugs section:
+
+```vim
+Plug 'mg979/vim-visual-multi', {'branch': 'test'}
+```
+
+In the test branch there's also a configuration tool. To start it:
+
+```vim
+:VMConfig
+```
+
+Nor the master or the test branch are bug free. 
+
+----------------------------------------
+
 ### [Quick start](https://github.com/mg979/vim-visual-multi/wiki/Q.-Quick-start)
 
 Some usage examples.
@@ -30,7 +51,7 @@ Some usage examples.
 
 There are a lot of new defined mappings: most of them are \<buffer\> mappings, that are unmapped when you exit VM mode. They are too many to be presented together, I'll mention them with the features they're related to.
 
-You can find more mappings [here](https://github.com/mg979/vim-visual-multi/wiki/M.-Most-used-mappings)
+More about mappings [here](https://github.com/mg979/vim-visual-multi/wiki/M.-Mappings)
 
 ----------------------------------------
 

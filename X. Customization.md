@@ -3,9 +3,10 @@
 
 * [Case setting](#case-setting)
 * [Region reselection](#region-reselection)
+* [Mappings](#mappings)
 * [Automatic reindentation](#automatic-reindentation)
 * [Highlight groups](#highlight-groups)
-* ['s' mappings](#s-mappings)
+* [Extended mappings](#extended-mappings)
 * [Command aliases](#command-aliases)
 * [Command commands](#command-commands)
 * [Functions that run before macros/commands](#functions-that-run-before-macroscommands)
@@ -33,6 +34,10 @@ Remember that you can navigate cursors/regions with keys `{`, `}`.
 
 ------------
 
+#### [Mappings](https://github.com/mg979/vim-visual-multi/wiki/M.-Mappings)
+
+------------
+
 #### Automatic reindentation
 
 Stopping reindentation is necessary because vim does it by itself and will break the cursors, if you type something that matches `indentkeys`.
@@ -53,20 +58,18 @@ If highlight doesn't work well on your current scheme, you can change  the group
 
 ----------------------------------------
 
-#### 's' mappings
+#### Extended mappings
 
-    let g:VM_s_mappings = 1
+    let g:VM_extended_mappings = 1
 
-By setting this, you can enable mappings that start with `s`, to start VM with:
+By setting this, you can enable these extra mappings, to start VM with:
 
     (iw = inside word, aw = around word, ww = whole word)
 
 |     |Normal        |Visual  		     |
 |-----|--------------|-----------------------|
-| <kbd>s]</kbd>  | iw, not ww   | subword, not ww       |
-| <kbd>s[</kbd>  | aw, not ww   | subword, ww           |
-| <kbd>s}</kbd>  | iw, ww       |                       |
-| <kbd>s{</kbd>  | aw, ww       |                       |
+| <kbd>gw</kbd>  | iw, not ww   | subword, not ww       |
+| <kbd>gW</kbd>  | aw, not ww   | subword, ww           |
 
 ----------------------------------------
 
@@ -124,7 +127,7 @@ For example, since in terminal vim macros don't play well with mappings that use
     endfun
 ```
 
-I also use these to disable vim-sneak during commands execution (it makes macros slower and can break commands because it looks beyond current line):
+I also use these to disable vim-sneak during commands execution (it makes them slower and can break commands because it searches beyond current line):
 
 ```vim
     fun! VM_before_auto()
@@ -142,7 +145,6 @@ I also use these to disable vim-sneak during commands execution (it makes macros
 	unmap T
 	unmap ,
 	unmap ;
-	let b:deoplete_disable_auto_complete = 1
     endfunction!
 
     function! MacroAfter(...)
@@ -150,9 +152,8 @@ I also use these to disable vim-sneak during commands execution (it makes macros
 	map F <Plug>Sneak_F
 	map t <Plug>Sneak_t
 	map T <Plug>Sneak_T
-	map , <Plug>Sneak_;
-	map ; <Plug>Sneak_,
-	let b:deoplete_disable_auto_complete = 0
+	map , <Plug>Sneak_,
+	map ; <Plug>Sneak_;
     endfunction!
 ```
 

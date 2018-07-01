@@ -1,14 +1,14 @@
 <!-- vim-markdown-toc GFM -->
 
 * [Adding cursors vertically](#adding-cursors-vertically)
-* [C-d selects word under cursor](#c-d-selects-word-under-cursor)
+* [C-n (or C-d) selects word under cursor](#c-n-or-c-d-selects-word-under-cursor)
 * [Find operator](#find-operator)
 * [Using the mouse](#using-the-mouse)
 * [Working with visual selections](#working-with-visual-selections)
 
 <!-- vim-markdown-toc -->
 
-#### Adding cursors vertically
+### Adding cursors vertically
 
 ![Imgur](https://i.imgur.com/dknsjfb.gif)
 
@@ -22,9 +22,11 @@ Here I'm adding cursors, then use `x` to delete a character, `k` to move up all 
 
 ----------------------------------------
 
-#### C-d selects word under cursor
+### C-n (or C-d) selects word under cursor
 
 ![Imgur](https://i.imgur.com/RUxlgYo.gif)
+
+`C-n` is the default mapping, `C-d` is used if `g:VM_sublime_mappings` is true.
 
 Here I use S-Right to select part of a word, then C-d to find next occurrences of that pattern, C-s to skip them, `Q` to remove a region. You can also use `]` and `q`, instead of C-d/C-s.
 
@@ -47,12 +49,14 @@ You can also use these mappings, after VM has started:
 | <kbd>[</kbd>	       | find previous	      |			    |
 | <kbd>}</kbd>	       | goto next	      |			    |
 | <kbd>{</kbd>	       | goto previous	      |			    |
+| <kbd>\<C-f></kbd>    | seek next	      |			    |
+| <kbd>\<C-b></kbd>    | seek previous	      |			    |
 | <kbd>q</kbd>	       | skip and go to next  |`C-s` 		    |
 | <kbd>Q</kbd>	       | remove region	      |             	    |
 
 ----------------------------------------
 
-#### [Find operator](https://github.com/mg979/vim-visual-multi/wiki/6.-Find,-Select-Operators#find-operator)
+### [Find operator](https://github.com/mg979/vim-visual-multi/wiki/6.-Find,-Select-Operators#find-operator)
 
 ![Imgur](https://i.imgur.com/DN6xP9x.gif)
 
@@ -61,7 +65,7 @@ It works with motions/text objects, for example `mip`, selects all occurrences i
 
 ----------------------------------------
 
-#### Using the mouse
+### Using the mouse
 
 You can enable some basic mouse mappings by setting:
 
@@ -69,10 +73,12 @@ You can enable some basic mouse mappings by setting:
 
 Or by adding them directly:
 
-    nmap   <C-LeftMouse>         <LeftMouse>g<Space>            "create cursor
-    nmap   <C-RightMouse>        <LeftMouse><C-d>               "select word
-    nmap   <M-C-RightMouse>      <Plug>(VM-Mouse-Column)        "vertical column of cursors
+    nmap   <C-LeftMouse>         <LeftMouse>g<Space>
+    nmap   <C-RightMouse>        <LeftMouse><C-d>
+    nmap   <M-C-RightMouse>      <Plug>(VM-Mouse-Column)
 
+The first one will create a cursor at the clicked position.  
+The second one will select the clicked word.  
 The last one will create a column of cursors, keeping the initial vertical column, until the clicked line.
 
 ![Imgur](https://i.imgur.com/jMnidfc.gif)
@@ -81,18 +87,17 @@ Even for mouse-haters, using the mouse can be useful in certain cases (eg. quick
 
 ----------------------------------------
 
-#### Working with visual selections
-
-![Imgur](https://i.imgur.com/ttjIhDz.gif)
+### Working with visual selections
 
 You can create regions from visual selections, and subtract visual selections from current regions (clearing them).
+
+You can also create a cursor column from a visual selection.
 
 |                       |                         |
 |-----------------------|-------------------------|
 | <kbd>M-a</kbd>	| add visual selection    |
 | <kbd>M-s</kbd>	| remove visual selection |
-
-![Imgur](https://i.imgur.com/Ub5lLeW.gif)
+| <kbd>C-c</kbd>	| create cursors column   |
 
 When adding regions, depending on the type of visual selection, different types of regions are created:
 
@@ -101,4 +106,8 @@ When adding regions, depending on the type of visual selection, different types 
 | <kbd>v</kbd>		| single region, can be multiline    |
 | <kbd>V</kbd>		| one region x line, not multiline |
 | <kbd>C-v</kbd>	| one region x line, starts [block mode](https://github.com/mg979/vim-visual-multi/wiki/8.-Block-Mode) |
+
+![Imgur](https://i.imgur.com/Ub5lLeW.gif)
+
+![Imgur](https://i.imgur.com/XgN93Aw.gif)
 
