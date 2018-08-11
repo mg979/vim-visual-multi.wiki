@@ -6,6 +6,8 @@
 * [Text shifting](#text-shifting)
 * [Case conversion](#case-conversion)
 * [Replace pattern in regions](#replace-pattern-in-regions)
+* [Remove pattern from regions](#remove-pattern-from-regions)
+* [Transform regions with expression](#transform-regions-with-expression)
 
 <!-- vim-markdown-toc -->
 
@@ -17,7 +19,7 @@
 
 You can align regions in three different ways:
 
-* <kbd>M-a</kbd>: current regions will be collapsed, and realigned based on the line with the highest column number
+* <kbd>\<leader>a</kbd>: current regions will be collapsed, and realigned based on the line with the highest column number
 
 * <kbd>z<</kbd> (Align by characters): similar, but:
     - you will be prompted for a specific character to align
@@ -38,7 +40,7 @@ Adding to this, if in the expression start > stop, the order is reversed.
 
 ### Text transposition
 
-Mapping <kbd>C-t</kbd> is used for text transposition, of which there are two kinds:
+Mapping <kbd>\<leader>t</kbd> is used for text transposition, of which there are two kinds:
 
 * *synched*: it requires an equal number of selections (min 2) in each line
 
@@ -52,7 +54,8 @@ Mapping <kbd>C-t</kbd> is used for text transposition, of which there are two ki
 
 ### Text shifting
 
-Mappings <kbd>M-S-⇦</kbd> / <kbd>M-S-⇨</kbd> are used for text shifting:
+Mappings <kbd>M-S-⇦</kbd> / <kbd>M-S-⇨</kbd> (if not using meta keys:
+<kbd>C-h</kbd> / <kbd>C-l</kbd>) are used for text shifting.
 
 ![Imgur](https://i.imgur.com/Q7EF8YI.gif)
 
@@ -71,4 +74,37 @@ Mapping <kbd>\<leader>c</kbd> calls a menu for case conversion. If called when i
 Mapping is <kbd>R</kbd>, and it works in extend mode. You'll be asked for a pattern to replace, and its replacement, then the substitution will take place in all selected regions, leaving unselected text untouched.
 
 Note that you can also run an ex command at cursors with an `:s` command, but that would work on the whole lines where the cursors are placed, not only on the selected regions.
+
+----------------------------------------
+
+### Remove pattern from regions
+
+Mapping is <kbd>\<leader>s</kbd>, and it works in extend mode. You'll be asked for a pattern to remove from each region. You can also split regions with a regex pattern in this way.
+
+----------------------------------------
+
+### Transform regions with expression
+
+Mapping is <kbd>\<leader>e</kbd>, and it works in extend mode.
+
+You can enter a vim expression, that will be run on each region. Regions text will be replaced with the result of the expression. You can use some placeholders:
+
+|       | 			|
+|-------|-----------------------|
+| %t    | region's text 	|
+| %i 	| region's index 	|
+| %n	| number of regions 	|
+
+Final regions' text will be read as
+    
+    let r.txt = { your expression }
+
+For example:
+
+|       | 			|
+|-------|-----------------------|
+| `%t * 3`                      | will multiply all regions' text by 3             |
+| `%t." ".%i." / ".%n` 	        | will append `index / total` to the region's text |
+| `%i%2 ? %t : toupper(%t)`	| will make uppercase all odd regions (1,3,5...)   |
+| `%i%3-2 ? %t : ''`	        | will delete every third region                   |
 

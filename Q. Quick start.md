@@ -87,27 +87,5 @@ Even for mouse-haters, using the mouse can be useful in certain cases (eg. quick
 
 ----------------------------------------
 
-### Working with visual selections
-
-You can create regions from visual selections, and subtract visual selections from current regions (clearing them).
-
-You can also create a cursor column from a visual selection.
-
-|                       |                         |
-|-----------------------|-------------------------|
-| <kbd>M-a</kbd>	| add visual selection    |
-| <kbd>M-s</kbd>	| remove visual selection |
-| <kbd>C-c</kbd>	| create cursors column   |
-
-When adding regions, depending on the type of visual selection, different types of regions are created:
-
-|                       |                         |
-|-----------------------|-------------------------|
-| <kbd>v</kbd>		| single region, can be multiline    |
-| <kbd>V</kbd>		| one region x line, not multiline |
-| <kbd>C-v</kbd>	| one region x line, starts [block mode](https://github.com/mg979/vim-visual-multi/wiki/8.-Block-Mode) |
-
-![Imgur](https://i.imgur.com/Ub5lLeW.gif)
-
-![Imgur](https://i.imgur.com/XgN93Aw.gif)
+### [Working with visual selections](https://github.com/mg979/vim-visual-multi/wiki/V.-Visual)
 

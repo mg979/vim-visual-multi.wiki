@@ -1,17 +1,24 @@
 
 * [Options and customization](#options-and-customization)
+	* [Help inside VM](#help-inside-vm)
 	* [Options](#options)
 	* [Meta keys](#meta-keys)
-	* [Help inside VM](#help-inside-vm)
 	* [Leader](#leader)
 	* [Customization](#customization)
-* [Most commonly used mappings](#most-commonly-used-mappings)
+* [Some commonly used mappings](#some-commonly-used-mappings)
 * [Full mappings list](#full-mappings-list)
 
+## Options and customization
 
 ----------------------------------------
 
-## Options and customization
+#### Help inside VM
+
+*Important*: some mappings you can read in this wiki (especially in pages other than this one) may be outdated. This is even more true for pictures, so don't trust pictures for mappings.
+
+You can press <kbd>F1</kbd> after VM has started, this will show you tables with all your currently active keybindings (also your custom ones).
+
+----------------------------------------
 
 #### Options
 
@@ -19,10 +26,8 @@
 |------------------|----------------|----------------| 
 | `g:VM_no_meta_mappings`      |  Alternative mappings that don't use meta keys | 0 (gvim/nvim), 1 (vim) |
 | `g:VM_default_mappings`      |  you should have them enabled                       | 1 |
-| `g:VM_sublime_mappings`      |  mappings will match (more or less) Sublime Text's keybindings | 0 |
+| `g:VM_sublime_mappings`      |  mappings will mimic (more or less) Sublime Text's keybindings | 0 |
 | `g:VM_extended_mappings`     |  extra [mappings](https://github.com/mg979/vim-visual-multi/wiki/X.-Customization#extended-mappings) (`gw`, `gW`)                      | 0 |
-
-`g:VM_sublime_mappings` changes default `C-n` with `C-d` (select word under cursor), and adds some mappings that use arrow keys (to extend selections), right from the start. You can still use those mappings after VM has started, even if this option is off.
 
 ----------------------------------------
 
@@ -38,12 +43,6 @@ Examples:
 
 ----------------------------------------
 
-#### Help inside VM
-
-You can press `<F1>` after VM has started, this will show you tables with all your currently active keybindings (also your custom ones).
-
-----------------------------------------
-
 #### Leader
 
 If you use Spacebar as leader, all VM mappings that usually use \<leader> will use \\ instead. This happens because `Space` is used to toggle VM mappings inside VM itself, and it can't be remapped.
@@ -56,27 +55,46 @@ If you prefer another leader (not `Space`), set the option:
 
 #### Customization
 
-You can customize a lot of the default mappings. See the complete list at the end of this page.  
-Custom mappings must be put in your `.vimrc`, like this:
+You can customize a lot of the default mappings. See the complete list at the end of this page.
+
+Initialize mappings dictionary, in your `.vimrc`:
 
 ```vim
 let g:VM_maps = {}
-let g:VM_maps['Find Under']         = '<C-n>'
-let g:VM_maps['Find Subword Under'] = '<C-n>'
+```
+
+If you don't want all Sublime mappings, but just a few, add for example:
+
+```vim
+let g:VM_maps["Select l"]           = '<S-Right>'
+let g:VM_maps["Select h"]           = '<S-Left>'
+let g:VM_maps["Select Cursor Down"] = '<M-C-Down>'
+let g:VM_maps["Select Cursor Up"]   = '<M-C-Up>'
+```
+
+If on the contrary you want to enable a whole group, but disable a specific mapping, set it to an empty string:
+
+```vim
+let g:VM_maps["Erase Regions"]         = ''
 ```
 
 In this example, assuming `g:VM_sublime_mappings` is enabled, `C-n` will be used instead of `C-d`, restoring the default mapping.
 
-If you want to disable a specific mapping, set it to an empty string:
+```vim
+let g:VM_maps['Find Under']         = '<C-n>'
+let g:VM_maps['Find Subword Under'] = '<C-n>'
+```
+
+These mappings are not active by default, you'll have to map them yourself:
 
 ```vim
-let g:VM_maps = {}
-let g:VM_maps["Erase Regions"]         = ''
+let g:VM_maps["Erase Regions"]      = 'gr'
+let g:VM_maps["Add Cursor At Word"] = 'g<cr>'
 ```
 
 ----------------------------------------
 
-## Most commonly used mappings
+## Some commonly used mappings
 
 Where a column is empty, mappings from the previous columns are still valid.
 
@@ -89,7 +107,7 @@ To start VM:
 |                                  |                                  | <kbd>M-C</kbd> <kbd>⇑⇓</kbd>     | similar to M-j/M-k, but it starts in extend mode                      | 
 |                                  |                                  | <kbd>S</kbd> <kbd>⇐ ⇒</kbd>      | start selecting left or right, one char at a time                     | 
 | <kbd>g/</kbd>     	           |                                  |                                  | start regex search                                                    |
-| <kbd>g ␠</kbd>    	           |                                  |                                  | add cursor at position                                                |
+| <kbd>g\<Space></kbd>    	   |                                  |                                  | add cursor at position                                                |
 | <kbd>M-S-A</kbd>    	           | <kbd>\<leader>A</kbd>            |                                  | select all                                                |
 
 ----------------------------------------
@@ -141,12 +159,13 @@ Special commands:
 
 ## Full mappings list
 
-Some are missing because you can't change them (they're used by the plugin).
+With their defaults.  Some are missing because you can't change them (they're
+used by the plugin).
 
 ```vim
-let g:VM_maps["Erase Regions"]               = 'gr'
+let g:VM_maps["Erase Regions"]               = ''
 let g:VM_maps["Add Cursor At Pos"]           = 'g<space>'
-let g:VM_maps["Add Cursor At Word"]          = 'g<cr>'
+let g:VM_maps["Add Cursor At Word"]          = ''
 let g:VM_maps["Start Regex Search"]          = 'g/'
 let g:VM_maps["Select All"]                  = '<M-A>' 
 let g:VM_maps["Add Cursor Down"]             = '<M-j>'
