@@ -22,4 +22,5 @@
 [Highlight colors](https://github.com/mg979/vim-visual-multi/wiki/H.-Highlight-colors)  
 [Mappings](https://github.com/mg979/vim-visual-multi/wiki/M.-Mappings)  
 [Miscellaneous commands](https://github.com/mg979/vim-visual-multi/wiki/E.-Miscellaneous-commands)  
+[API](https://github.com/mg979/vim-visual-multi/wiki/Z.-Api)  
 [Credits](https://github.com/mg979/vim-visual-multi/wiki/Credits)  

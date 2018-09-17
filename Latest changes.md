@@ -13,3 +13,5 @@ If marked with an asterisk [*], it means that you can find them in the test bran
 * 24/08/2018 - [transform with expression](https://github.com/mg979/vim-visual-multi/wiki/C.-Special-commands#transform-regions-with-expression)  
 * 31/08/2018 - [lightline integration](https://github.com/mg979/vim-visual-multi/wiki/4.-Infoline#integration-with-lightlinevim)  
 * 06/09/2018 - [match highlight options](https://github.com/mg979/vim-visual-multi/wiki/H.-Highlight-colors#matches-highlight)
+* 28/09/2018 - jumpiness of the screen position should be vastly reduced [*]
+* 28/09/2018 - [remove every n regions](https://github.com/mg979/vim-visual-multi/wiki/C.-Special-commands#remove-every-n-regions) [*]

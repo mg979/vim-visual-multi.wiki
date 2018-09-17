@@ -8,6 +8,7 @@
 * [Replace pattern in regions](#replace-pattern-in-regions)
 * [Remove pattern from regions](#remove-pattern-from-regions)
 * [Transform regions with expression](#transform-regions-with-expression)
+* [Remove every n regions](#remove-every-n-regions)
 
 <!-- vim-markdown-toc -->
 
@@ -107,4 +108,12 @@ For example:
 | `%t." ".%i." / ".%n` 	        | will append `index / total` to the region's text |
 | `%i%2 ? %t : toupper(%t)`	| will make uppercase all odd regions (1,3,5...)   |
 | `%i%3-2 ? %t : ''`	        | will delete every third region                   |
+
+----------------------------------------
+
+### Remove every n regions
+
+Mapping is <kbd>\<leader>R</kbd>, for both cursor/extend modes. It lets you remove every *n* regions from the currently selected ones. It works with *count*, and a minimum of 2. That is, without *count* it will remove every other region, with *count* 3 it will remove every third region, etc.
+
+![Imgur](https://i.imgur.com/dKsOAbK.gif)
 

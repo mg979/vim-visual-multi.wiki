@@ -19,6 +19,7 @@ As you've already seen, you can run vim-surround commands at cursors. But you ca
 * macros: in cursor mode
 
 Visual commands can only be run in extend mode. Other commands can be run in extend mode, but selections are collapsed to cursors before the commands are run.
+Note that mappings mentioned in pictures/descriptions may be different(disabled in your current setup, or just outdated).
 
 ----------------------------------------
 
@@ -46,7 +47,7 @@ Most commands that you can run at regions start with <kbd>z</kbd>.  Mappings:
 
 Pressing <kbd>zz</kbd> you will be asked for a normal command to run. It can be any mapping you have defined, also from plugins. Mappings that include special key should be entered with <kbd>C-v</kbd> or <kbd>C-k</kbd> followed by the keypress. Pressing <kbd>Z</kbd> will repeat the last entered command.
 
-In the example I'm using `cr_` from [vim-abolish](https://github.com/tpope/vim-abolish), after having selected a pattern with `S-left`, created a visual selection and pressed `alt-j` to find occurrences inside of it, then press `zz` to run command on current regions/cursors. Instead of creating a visual selection + `alt-j`, I could have pressed `mip` (find operator: 'match in paragraph') to achieve the same effect.
+In the example I'm using `cr_` from [vim-abolish](https://github.com/tpope/vim-abolish), after having selected a pattern with `S-left`, created a visual selection and pressed `ctrl-f` to find occurrences inside of it, then press `zz` to run command on current regions/cursors. Instead of creating a visual selection + `ctrl-f`, I could have pressed `mip` (find operator: 'match in paragraph') to achieve the same effect.
 
 Note that if run from extend mode, regions are collapsed first, so the command will run as if executed at the start of the region (or at the end if you pressed `o` to invert facing). Pressing `be` to select the word, as it's show in the example, isn't necessary, but it would have been if you wanted to run a visual command instead (see below).
 
@@ -72,7 +73,7 @@ You can define [custom aliases](https://github.com/mg979/vim-visual-multi/wiki/X
 
 #### Macros
 
-Press <kbd>z@</kbd> followed by a register, to run that macro. It's advised that you don't run macros that are too complex, that include line changes, non-standard keys (such arrow keys). Double check the results to be sure...
+Press <kbd>z@</kbd> followed by a register, to run that macro. It's advised that you don't run macros that are too complex, that include line changes, non-standard keys (such as arrow keys). Double check the results to be sure... But that's often the case with macros, in my own experience.
 
 See [Customization](https://github.com/mg979/vim-visual-multi/wiki/X.-Customization#functions-that-run-before-macroscommands) for functions that you can call before macro/commands execution.
 
