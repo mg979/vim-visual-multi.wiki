@@ -17,15 +17,18 @@
 
 #### Case setting
 
-You can set the variable `g:VM_case_setting` to start VM with the preferred one. Your normal setting will be restored when VM exits.
+You can set the variable `g:VM_case_setting` to start VM with the preferred
+one. Your normal setting will be restored when VM exits.
 
-Possible values are `smart`, `ignore`, `sensitive`. By default, VM uses your current setting.
+Possible values are `smart`, `ignore`, `sensitive`. By default, VM uses your
+current setting.
 
 ----------------------------------------
 
 #### Region reselection
 
-Normally the last selected region is reselected after exiting insert mode, or performing an operation. If you prefer the first region to be reselected:
+Normally the last selected region is reselected after exiting insert mode, or
+performing an operation. If you prefer the first region to be reselected:
 
     let g:VM_reselect_first_always = 1 		"always, for all commands
     let g:VM_reselect_first_insert = 1 		"only after insert mode
@@ -40,9 +43,14 @@ Remember that you can navigate cursors/regions with keys `{`, `}`.
 
 #### Automatic reindentation
 
-Stopping reindentation is necessary because vim does it by itself and will break the cursors, if you type something that matches `indentkeys`.
+Stopping reindentation is necessary because vim does it by itself and will
+break the cursors, if you type something that matches `indentkeys`.
 
-Autoindentation is temporarily disabled in insert mode, but edited lines can be automatically reindented when exiting insert mode. This should be avoided for specific filetypes or special buffers, though. By default, autoreindentation is disabled, and you must reindent the lines by yourself. You can enable it globally or for single filetypes, or configure exclusions:
+Autoindentation is temporarily disabled in insert mode, but edited lines can be
+automatically reindented when exiting insert mode. This should be avoided for
+specific filetypes or special buffers, though. By default, autoreindentation is
+disabled, and you must reindent the lines by yourself. You can enable it
+globally or for single filetypes, or configure exclusions:
 
 |Setting|Default|Notes|
 |----------------------|----------------------|----------------------|
@@ -54,7 +62,8 @@ Autoindentation is temporarily disabled in insert mode, but edited lines can be 
 
 #### [Highlight groups](https://github.com/mg979/vim-visual-multi/wiki/H.-Highlight-colors)
 
-If highlight doesn't work well on your current scheme, you can change  the groups used for highlighting.
+If highlight doesn't work well on your current scheme, you can change  the
+groups used for highlighting.
 
 ----------------------------------------
 
@@ -75,43 +84,49 @@ By setting this, you can enable these extra mappings, to start VM with:
 
 #### Command aliases
 
-You can define __*custom aliases*__ that can be used in the [run ex-command](https://github.com/mg979/vim-visual-multi/wiki/B.-Run-commands-on-cursors#ex-commands) command line. Example:
+You can define __*custom aliases*__ that can be used in the
+[run ex-command](https://github.com/mg979/vim-visual-multi/wiki/B.-Run-commands-on-cursors#ex-commands)
+command line. Example:
 
-```vim
-let g:VM_commands_aliases = {'+': "normal! \<C-a>", '-': "normal! \<C-x>"}
-```
+    let g:VM_commands_aliases = {'+': "normal! \<C-a>", '-': "normal! \<C-x>"}
 
-Then pressing `zx` and `+` or `-` in the command line will run the whole command at cursors. A *[count]* can be given, but:
+Then pressing `zx` and `+` or `-` in the command line will run the whole
+command at cursors. A *[count]* can be given, but:
 
-```
     3zx	-> Ex command? -> +			(this will work, running "normal! 3\<C-a>" at cursors)
     zx	-> Ex command? -> normal! 3\<C-a>	(this will work, running "normal! 3\<C-a>" at cursors)
     zx	-> Ex command? -> 3+			(this won't work, because alias "3+" isn't recognized)
-```
 
 ----------------------------------------
 
 #### Command commands
 
-You can also define __*custom commands*__ that will define their own \<Plug\> and \<buffer\> mapping. Example:
+You can also define __*custom commands*__ that will define their own \<Plug\>
+and \<buffer\> mapping. Example:
 
 ```vim
-let g:VM_custom_commands = {'Add': ['+', ":call b:VM_Selection.Edit.run_normal('<C-a>', 0, 1, 0)<cr>"])
+let g:VM_custom_commands = {'Add': ['+', ":call
+b:VM_Selection.Edit.run_normal('<C-a>', 0, 1, 0)<cr>"])
 ```
 
-'Add' is the name of the new \<Plug\>, '+' is the normal mapping, the rest is the command that is called. 
-A complete API will be added later in this Wiki.
+'Add' is the name of the new \<Plug\>, '+' is the normal mapping, the rest is
+the command that is called.  A complete API will be added later in this Wiki.
 
 ----------------------------------------
 
 #### Functions that run before macros/commands
 
-If you want something to happen before normal/visual/ex commands are run, create two functions called `VM_before_auto()` and `VM_after_auto()`, that are run before and after commad execution.
+If you want something to happen before normal/visual/ex commands are run,
+create two functions called `VM_before_auto()` and `VM_after_auto()`, that are
+run before and after commad execution.
 
-If you want something to happen before macros are run, create two functions called `VM_before_macro()` and `VM_after_macro()`, that are run before and after macro executions.  
-The previous functions are also run in the case of macros.
+If you want something to happen before macros are run, create two functions
+called `VM_before_macro()` and `VM_after_macro()`, that are run before and
+after macro executions.  The previous functions are also run in the case of
+macros.
 
-For example, since in terminal vim macros don't play well with mappings that use the Alt key, I disable them before creating/running macros:
+For example, since in terminal vim macros don't play well with mappings that
+use the Alt key, I disable them before creating/running macros:
 
 ```vim
     fun! VM_before_macro()
@@ -127,7 +142,8 @@ For example, since in terminal vim macros don't play well with mappings that use
     endfun
 ```
 
-I also use these to disable vim-sneak during commands execution (it makes them slower and can break commands because it searches beyond current line):
+I also use these to disable vim-sneak during commands execution (it makes them
+slower and can break commands because it searches beyond current line):
 
 ```vim
     fun! VM_before_auto()

@@ -2,8 +2,9 @@
 
 * [Command line height](#command-line-height)
 * [Performance](#performance)
+* [Disappearing highlight matches](#disappearing-highlight-matches)
 * [Plugins compatibility/issues](#plugins-compatibilityissues)
-    * [YouCompleteMe](#youcompleteme)
+    * [YouCompleteMe and other autocompletion plugins](#youcompleteme-and-other-autocompletion-plugins)
     * [Ultisnips](#ultisnips)
     * [Disable a plugin while running VM](#disable-a-plugin-while-running-vm)
 
@@ -13,9 +14,12 @@
 
 ### Command line height
 
-VM prints the infoline in the command line, and this can trigger bothersome `Press ENTER to continue` messages, if your `cmdheight` is set to 1 and your horizontal resolution isn't large enough.
+VM prints the infoline in the command line, and this can trigger bothersome
+`Press ENTER to continue` messages, if your `cmdheight` is set to 1 and your
+horizontal resolution isn't large enough.
 
-By default, `cmdheight` is set to 2 while VM is active. You can set it to a higher/lower value by setting:
+By default, `cmdheight` is set to 2 while VM is active. You can set it to a
+higher/lower value by setting:
 
     let g:VM_cmdheight = 3
 
@@ -23,9 +27,15 @@ By default, `cmdheight` is set to 2 while VM is active. You can set it to a high
 
 ### Performance
 
-Editing in insert mode can become slow with lots of cursors, but this is only evident if the currently selected cursor has an high index, that is, the farther from the first cursor, the slower it can become. This seems to depend on the syntax highlighting, because there are no slowdowns with syntax turned off.
+Editing in insert mode can become slow with lots of cursors, but this is only
+evident if the currently selected cursor has an high index, that is, the
+farther from the first cursor, the slower it can become. This seems to depend
+on the syntax highlighting, because there are no slowdowns with syntax turned
+off.
 
-Currently, by default, if the selected cursor has index > 20, when entering insert mode the `synmaxcol` option is changed, and syntax highlighting will stop at a certain column (depending on the index), to reduce slowdowns.
+Currently, by default, if the selected cursor has index > 20, when entering
+insert mode the `synmaxcol` option is changed, and syntax highlighting will
+stop at a certain column (depending on the index), to reduce slowdowns.
 
 You can change this threshold by setting:
 
@@ -33,22 +43,47 @@ You can change this threshold by setting:
 
 ------------
 
+### Disappearing highlight matches
+
+VM normally clears all buffer highlight matches, for better performance. This
+isn't usually a problem but it can be in some case, for example with plugins
+that apply permanent highlight, concealed elements or similar.
+
+To avoid this, VM should remove each match one by one when necessary, and this can
+cause slowdowns with large number of cursors, especially in insert mode, when
+all cursors have to be redrawn.
+
+You can enforce this behaviour by setting:
+
+    let g:VM_clear_buffer_hl = 0
+
+Just consider that there can be a certain performance hit if you enable this
+option (about 20% slower).
+
+------------
+
 ### Plugins compatibility/issues
 
-#### YouCompleteMe
+#### YouCompleteMe and other autocompletion plugins
 
-If you use YouCompleteMe, when entering insert mode, cursor selection is forced to the first one in the current line.
+If you use YouCompleteMe, when entering insert mode, cursor selection is forced
+to the first one in the current line. If you encounter issues with other
+autocompletion plugins, you can try to set:
+
+    let g:VM_use_first_cursor_in_line = 1
 
 #### Ultisnips
 
-Currently Ultisnips doesn't play nice with this plugin. It would be probably possible to make it work with single-line snippets, with a single field, but probably not more than that.
+Currently Ultisnips doesn't play nice with this plugin. It would be maybe
+possible to make it work with single-line snippets, with a single field, but
+probably not more than that.
 
 #### Disable a plugin while running VM
 
-If some plugin gives you trouble, you can post an issue about it, but you can also add to your `vimrc` something like this:
+If some plugin gives you trouble, you can post an issue about it, but you can
+also add to your `vimrc` something like this:
 
-```vim
-let g:VM_plugins_compatibilty = {
+```vim let g:VM_plugins_compatibilty = {
                 \'AutoPairs': {
                                 \'var': 'b:autopairs_enabled',
                                 \'maps': 'call AutoPairsInit()',
@@ -59,11 +94,15 @@ let g:VM_plugins_compatibilty = {
 
 This is just an example. Keys explained:
 
-* `var`: the only necessary key, it's the variable that is checked to see if the plugin is loaded (eg. `g:loaded_plugin_name`)
-* `disable`: the command run when VM starts and the plugin must be disabled
-* `enable`: the command to reenable the plugin on VM exit
-* `maps`: the command run when exiting VM, if plugin mappings must be reinitialized.
-* `ft`: a list of filetypes, if you want the plugin disabled (and especially reenabled) only for those ones.
-* `matches`: if the highlight matches should be restored after exiting VM
+* `var`: the only necessary key, it's the variable that is checked to see if
+* the plugin is loaded (eg. `g:loaded_plugin_name`) `disable`: the command run
+* when VM starts and the plugin must be disabled
+* `enable`: the command to reenable the plugin on VM exit `maps`: the command
+* run when exiting VM, if plugin mappings must be reinitialized.
+* `ft`: a list of filetypes, if you want the plugin disabled (and especially
+* reenabled) only for those ones.  `matches`: if the highlight matches should
+* be restored after exiting VM
 
-`AutoPairs`, `CtrlSF`, `deoplete` and `YouCompleteMe` have built-in support and you shouldn't need to make adjustments.
+`AutoPairs`, `CtrlSF`, `deoplete`, `indentLine` and `YouCompleteMe` have
+built-in support and you shouldn't need to make adjustments.
+

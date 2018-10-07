@@ -47,9 +47,8 @@ VM uses the search register (`/`) to find matches. While VM is active,
 highlight of these not-yet selected patterns is the regular `Search` highlight.
 
 To have a fancier highlight system, set:
-```
-let g:VM_highlight_matches = 'value'
-```
+
+    let g:VM_highlight_matches = 'value'
 
 Where 'value' is either:
 * `underline`
@@ -85,20 +84,23 @@ There are also some for light color schemes, but they could be better.
 
 ### Link highlight to existing groups
 
-If you always use the same color scheme, and the current highlight doesn't look good, you can change it by setting in your vimrc:
+If you always use the same color scheme, and the current highlight doesn't look
+good, you can change it by setting in your vimrc:
 
     let g:VM_Selection_hl     = 'Visual'
     let g:VM_Mono_Cursor_hl   = 'DiffChange'
     let g:VM_Ins_Mode_hl      = 'Pmenu'
     let g:VM_Normal_Cursor_hl = 'ToolbarLine'
 
-Change the linked groups to colors you like (run `:hi` and find good highlight groups for the different types)
+Change the linked groups to colors you like (run `:hi` and find good highlight
+groups for the different types)
 
 ----------------------------------------
 
 ### Define new highlight groups
 
-Create some new highlight groups and assign them to the global variables that control highlighting:
+Create some new highlight groups and assign them to the global variables that
+control highlighting:
 
     hi VM_Mono   guibg=#DF8C8C guifg=#333233
     hi VM_Cursor guifg=#2d2d2d guibg=#658595 ctermbg=245 ctermfg=250

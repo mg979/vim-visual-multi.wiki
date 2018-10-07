@@ -41,7 +41,8 @@ Adding to this, if in the expression start > stop, the order is reversed.
 
 ### Text transposition
 
-Mapping <kbd>\<leader>t</kbd> is used for text transposition, of which there are two kinds:
+Mapping <kbd>\<leader>t</kbd> is used for text transposition, of which there
+are two kinds:
 
 * *synched*: it requires an equal number of selections (min 2) in each line
 
@@ -66,21 +67,30 @@ Mappings <kbd>M-S-⇦</kbd> / <kbd>M-S-⇨</kbd> (if not using meta keys:
 
 ![Imgur](https://i.imgur.com/W6EP0dy.gif)
 
-Mapping <kbd>\<leader>c</kbd> calls a menu for case conversion. If called when in cursor mode, it will be run on `inner words`, and some methods won't work (eg. space -> snake). It uses functions from `vim-abolish` (it's not necessary to have it installed, though).
+Mapping <kbd>\<leader>c</kbd> calls a menu for case conversion. If called when
+in cursor mode, it will be run on `inner words`, and some methods won't work
+(eg. space -> snake). It uses functions from `vim-abolish` (it's not necessary
+to have it installed, though).
 
 ----------------------------------------
 
 ### Replace pattern in regions
 
-Mapping is <kbd>R</kbd>, and it works in extend mode. You'll be asked for a pattern to replace, and its replacement, then the substitution will take place in all selected regions, leaving unselected text untouched.
+Mapping is <kbd>R</kbd>, and it works in extend mode. You'll be asked for a
+pattern to replace, and its replacement, then the substitution will take place
+in all selected regions, leaving unselected text untouched.
 
-Note that you can also run an ex command at cursors with an `:s` command, but that would work on the whole lines where the cursors are placed, not only on the selected regions.
+Note that you can also run an ex command at cursors with an `:s` command, but
+that would work on the whole lines where the cursors are placed, not only on
+the selected regions.
 
 ----------------------------------------
 
 ### Remove pattern from regions
 
-Mapping is <kbd>\<leader>s</kbd>, and it works in extend mode. You'll be asked for a pattern to remove from each region. You can also split regions with a regex pattern in this way.
+Mapping is <kbd>\<leader>s</kbd>, and it works in extend mode. You'll be asked
+for a pattern to remove from each region. You can also split regions with a
+regex pattern in this way.
 
 ----------------------------------------
 
@@ -88,7 +98,9 @@ Mapping is <kbd>\<leader>s</kbd>, and it works in extend mode. You'll be asked f
 
 Mapping is <kbd>\<leader>e</kbd>, and it works in extend mode.
 
-You can enter a vim expression, that will be run on each region. Regions text will be replaced with the result of the expression. You can use some placeholders:
+You can enter a vim expression, that will be run on each region. Regions text
+will be replaced with the result of the expression. You can use some
+placeholders:
 
 |       | 			|
 |-------|-----------------------|
@@ -113,7 +125,10 @@ For example:
 
 ### Remove every n regions
 
-Mapping is <kbd>\<leader>R</kbd>, for both cursor/extend modes. It lets you remove every *n* regions from the currently selected ones. It works with *count*, and a minimum of 2. That is, without *count* it will remove every other region, with *count* 3 it will remove every third region, etc.
+Mapping is <kbd>\<leader>R</kbd>, for both cursor/extend modes. It lets you
+remove every *n* regions from the currently selected ones. It works with
+*count*, and a minimum of 2. That is, without *count* it will remove every
+other region, with *count* 3 it will remove every third region, etc.
 
 ![Imgur](https://i.imgur.com/dKsOAbK.gif)
 

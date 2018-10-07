@@ -14,9 +14,12 @@
 
 #### Help inside VM
 
-*Important*: some mappings you can read in this wiki (especially in pages other than this one) may be outdated. This is even more true for pictures, so don't trust pictures for mappings.
+*Important*: some mappings you can read in this wiki (especially in pages other
+than this one) may be outdated. This is even more true for pictures, so don't
+trust pictures for mappings.
 
-You can press <kbd>F1</kbd> after VM has started, this will show you tables with all your currently active keybindings (also your custom ones).
+You can press <kbd>F1</kbd> after VM has started, this will show you tables
+with all your currently active keybindings (also your custom ones).
 
 ----------------------------------------
 
@@ -45,7 +48,9 @@ Examples:
 
 #### Leader
 
-If you use Spacebar as leader, all VM mappings that usually use \<leader> will use \\ instead. This happens because `Space` is used to toggle VM mappings inside VM itself, and it can't be remapped.
+If you use Spacebar as leader, all VM mappings that usually use \<leader> will
+use \\ instead. This happens because `Space` is used to toggle VM mappings
+inside VM itself, and it can't be remapped.
 
 If you prefer another leader (not `Space`), set the option:
 
@@ -55,41 +60,41 @@ If you prefer another leader (not `Space`), set the option:
 
 #### Customization
 
-You can customize a lot of the default mappings. See the complete list at the end of this page.
+You can customize a lot of the default mappings. See the complete list at the
+end of this page.
 
 Initialize mappings dictionary, in your `.vimrc`:
 
-```vim
-let g:VM_maps = {}
-```
+	let g:VM_maps = {}
 
 If you don't want all Sublime mappings, but just a few, add for example:
 
 ```vim
-let g:VM_maps["Select l"]           = '<S-Right>'
-let g:VM_maps["Select h"]           = '<S-Left>'
-let g:VM_maps["Select Cursor Down"] = '<M-C-Down>'
-let g:VM_maps["Select Cursor Up"]   = '<M-C-Up>'
+	let g:VM_maps["Select l"]           = '<S-Right>'
+	let g:VM_maps["Select h"]           = '<S-Left>'
+	let g:VM_maps["Select Cursor Down"] = '<M-C-Down>'
+	let g:VM_maps["Select Cursor Up"]   = '<M-C-Up>'
 ```
 
-If on the contrary you want to enable a whole group, but disable a specific mapping, set it to an empty string:
+If on the contrary you want to enable a whole group, but disable a specific
+mapping, set it to an empty string:
 
 ```vim
-let g:VM_maps["Erase Regions"]         = ''
+	let g:VM_maps["Erase Regions"]         = ''
 ```
 
 In this example, assuming `g:VM_sublime_mappings` is enabled, `C-n` will be used instead of `C-d`, restoring the default mapping.
 
 ```vim
-let g:VM_maps['Find Under']         = '<C-n>'
-let g:VM_maps['Find Subword Under'] = '<C-n>'
+	let g:VM_maps['Find Under']         = '<C-n>'
+	let g:VM_maps['Find Subword Under'] = '<C-n>'
 ```
 
 These mappings are not active by default, you'll have to map them yourself:
 
 ```vim
-let g:VM_maps["Erase Regions"]      = 'gr'
-let g:VM_maps["Add Cursor At Word"] = 'g<cr>'
+	let g:VM_maps["Erase Regions"]      = 'gr'
+	let g:VM_maps["Add Cursor At Word"] = 'g<cr>'
 ```
 
 ----------------------------------------
