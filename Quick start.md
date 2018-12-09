@@ -1,7 +1,7 @@
 <!-- vim-markdown-toc GFM -->
 
 * [Adding cursors vertically](#adding-cursors-vertically)
-* [C-n (or C-d) selects word under cursor](#c-n-or-c-d-selects-word-under-cursor)
+* [C-n selects word under cursor](#c-n-selects-word-under-cursor)
 * [Find operator](#find-operator)
 * [Using the mouse](#using-the-mouse)
 * [Working with visual selections](#working-with-visual-selections)
@@ -12,12 +12,15 @@
 
 ![Imgur](https://i.imgur.com/dknsjfb.gif)
 
-You can use keys <kbd>M-j</kbd> / <kbd>M-k</kbd> (for cursor mode) or
-<kbd>M-C-Down</kbd> / <kbd>M-C-Up</kbd> (extend mode), then use motions to move
-cursors / extend selections. Adding cursors vertically will skip shorter lines.
-Note that you can add cursors on empty lines when starting at column 1, but the
-highlight won't be showed in this case (it's a vim limitation as far as I
-know). You can use arrow keys in insert mode to move all cursors.
+You can use keys <kbd>C-Down</kbd> / <kbd>C-Up</kbd> to add cursors vertically,
+then use motions to move cursors. Pressing `tab` will switch to extend mode.
+Adding cursors vertically will skip shorter lines.  Note that you can add
+cursors on empty lines when starting at column 1, but the highlight won't be
+showed in this case (it's a vim limitation as far as I know). You can use arrow
+keys in insert mode to move all cursors.
+
+To make things easier, since `hjkl` move all cursors, you can still use arrows
+and ctrl-arrows to move around, without moving the cursors as well.
 
 ----------------------------------------
 
@@ -29,24 +32,24 @@ would have typed f\ to reposition cursors on the backslash.
 
 ----------------------------------------
 
-### C-n (or C-d) selects word under cursor
+### C-n selects word under cursor
 
 ![Imgur](https://i.imgur.com/RUxlgYo.gif)
 
-`C-n` is the default mapping, `C-d` is used if `g:VM_sublime_mappings` is true.
-
-Here I use S-Right to select part of a word, then C-d to find next occurrences
+Here I use S-Right to select part of a word, then C-n to find next occurrences
 of that pattern, C-s to skip them, `Q` to remove a region. You can also use `]`
-and `q`, instead of C-d/C-s.
+and `q`, instead of C-n/C-s.
 
-C-d is not the only way to select a word under cursor, there are
-[others](https://github.com/mg979/vim-visual-multi/wiki/3.-Regions-and-patterns).
-C-d will select a word with word boundaries, unless pressed on an existing
-selection as in the case shown in the picture.
+*Warning*: `Shift-Arrows` mappings are not enabled by default.
 
-C-d can also be used in cursor mode, and it will expand all words under all
+C-n will select a word with word boundaries, unless pressed on an existing
+selection as in the case shown in the picture. Also note that if you move to a
+different word with arrow keys and press C-n again, a new pattern will be
+added, and all of them will be selected.
+
+C-n can also be used in cursor mode, and it will expand all words under all
 cursors (as by using the
-[select operator](https://github.com/mg979/vim-visual-multi/wiki/6.-Find,-Select-Operators#select-operator)
+[select operator](https://github.com/mg979/vim-visual-multi/wiki/5.-Operators#select-operator)
 by typing `siw`).
 
 After you selected something, you can press:
@@ -60,22 +63,22 @@ You can also use these mappings, after VM has started:
 
 |                      |Action                |Equivalent           |
 |----------------------|----------------------|---------------------|
-| <kbd>]</kbd>         | find next            |`C-d`                |
+| <kbd>]</kbd>         | find next            |`C-n`                |
 | <kbd>[</kbd>	       | find previous	      |			    |
 | <kbd>}</kbd>	       | goto next	      |			    |
 | <kbd>{</kbd>	       | goto previous	      |			    |
-| <kbd>\<C-f></kbd>    | seek next	      |			    |
-| <kbd>\<C-b></kbd>    | seek previous	      |			    |
 | <kbd>q</kbd>	       | skip and go to next  |`C-s` 		    |
 | <kbd>Q</kbd>	       | remove region	      |             	    |
+| <kbd>\<C-f></kbd>    | fast forward	      |			    |
+| <kbd>\<C-b></kbd>    | fast backward	      |			    |
 
 ----------------------------------------
 
-### [Find operator](https://github.com/mg979/vim-visual-multi/wiki/6.-Find,-Select-Operators#find-operator)
+### [Find operator](https://github.com/mg979/vim-visual-multi/wiki/Operators#find-operator)
 
 ![Imgur](https://i.imgur.com/DN6xP9x.gif)
 
-Here I use `C-d` to select a word, then `8mj` to select all occurrences in the
+Here I use `C-n` to select a word, then `8mj` to select all occurrences in the
 8 lines below. VM must be started, `m` is the operator.  It works with
 motions/text objects, for example `mip`, selects all occurrences inside a
 paragraph, `mas` around a sentence, etc.
@@ -91,7 +94,7 @@ You can enable some basic mouse mappings by setting:
 Or by adding them directly:
 
     nmap   <C-LeftMouse>         <LeftMouse>g<Space>
-    nmap   <C-RightMouse>        <LeftMouse><C-d>
+    nmap   <C-RightMouse>        <LeftMouse><C-n>
     nmap   <M-C-RightMouse>      <Plug>(VM-Mouse-Column)
 
 The first one will create a cursor at the clicked position.  The second one
@@ -103,9 +106,9 @@ column, until the clicked line.
 
 Even for mouse-haters, using the mouse can be useful in certain cases (eg.
 quick
-[transpositions](https://github.com/mg979/vim-visual-multi/wiki/C.-Special-commands#text-transposition)).
+[transpositions](https://github.com/mg979/vim-visual-multi/wiki/Special-commands#text-transposition)).
 
 ----------------------------------------
 
-### [Working with visual selections](https://github.com/mg979/vim-visual-multi/wiki/V.-Visual)
+### [Working with visual selections](https://github.com/mg979/vim-visual-multi/wiki/Visual)
 

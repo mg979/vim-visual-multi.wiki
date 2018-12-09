@@ -56,8 +56,13 @@ are two kinds:
 
 ### Text shifting
 
-Mappings <kbd>M-S-⇦</kbd> / <kbd>M-S-⇨</kbd> (if not using meta keys:
-<kbd>C-h</kbd> / <kbd>C-l</kbd>) are used for text shifting.
+Mappings for this command use meta keys, you can change them by setting:
+
+```
+let g:VM_maps = {}
+let g:VM_maps["Move Right"] = '<M-S-Right>'
+let g:VM_maps["Move Left"]  = '<M-S-Left>'
+```
 
 ![Imgur](https://i.imgur.com/Q7EF8YI.gif)
 

@@ -3,13 +3,11 @@
 
 * [Case setting](#case-setting)
 * [Region reselection](#region-reselection)
-* [Mappings](#mappings)
-* [Automatic reindentation](#automatic-reindentation)
 * [Highlight groups](#highlight-groups)
-* [Extended mappings](#extended-mappings)
 * [Command aliases](#command-aliases)
 * [Command commands](#command-commands)
 * [Functions that run before macros/commands](#functions-that-run-before-macroscommands)
+* [Automatic reindentation](#automatic-reindentation)
 
 <!-- vim-markdown-toc -->
 
@@ -35,57 +33,19 @@ performing an operation. If you prefer the first region to be reselected:
 
 Remember that you can navigate cursors/regions with keys `{`, `}`.
 
-------------
-
-#### [Mappings](https://github.com/mg979/vim-visual-multi/wiki/M.-Mappings)
-
-------------
-
-#### Automatic reindentation
-
-Stopping reindentation is necessary because vim does it by itself and will
-break the cursors, if you type something that matches `indentkeys`.
-
-Autoindentation is temporarily disabled in insert mode, but edited lines can be
-automatically reindented when exiting insert mode. This should be avoided for
-specific filetypes or special buffers, though. By default, autoreindentation is
-disabled, and you must reindent the lines by yourself. You can enable it
-globally or for single filetypes, or configure exclusions:
-
-|Setting|Default|Notes|
-|----------------------|----------------------|----------------------|
-|g:VM_reindent_all_filetypes|0|always reindent, except filetypes in g:VM_no_reindent_filetype|
-|g:VM_reindent_filetype     |[]|always reindent these filetypes, even if setting above is 0|
-|g:VM_no_reindent_filetype  |['text', 'markdown']|never reindent these filetypes|
-
 ----------------------------------------
 
-#### [Highlight groups](https://github.com/mg979/vim-visual-multi/wiki/H.-Highlight-colors)
+#### [Highlight groups](https://github.com/mg979/vim-visual-multi/wiki/Highlight-colors)
 
 If highlight doesn't work well on your current scheme, you can change  the
 groups used for highlighting.
 
 ----------------------------------------
 
-#### Extended mappings
-
-    let g:VM_extended_mappings = 1
-
-By setting this, you can enable these extra mappings, to start VM with:
-
-    (iw = inside word, aw = around word, ww = whole word)
-
-|     |Normal        |Visual  		     |
-|-----|--------------|-----------------------|
-| <kbd>gw</kbd>  | iw, not ww   | subword, not ww       |
-| <kbd>gW</kbd>  | aw, not ww   | subword, ww           |
-
-----------------------------------------
-
 #### Command aliases
 
 You can define __*custom aliases*__ that can be used in the
-[run ex-command](https://github.com/mg979/vim-visual-multi/wiki/B.-Run-commands-on-cursors#ex-commands)
+[run ex-command](https://github.com/mg979/vim-visual-multi/wiki/Commands-at-cursors#ex-commands)
 command line. Example:
 
     let g:VM_commands_aliases = {'+': "normal! \<C-a>", '-': "normal! \<C-x>"}
@@ -172,4 +132,23 @@ slower and can break commands because it searches beyond current line):
 	map ; <Plug>Sneak_;
     endfunction!
 ```
+
+------------
+
+#### Automatic reindentation
+
+Stopping reindentation is necessary because vim does it by itself and will
+break the cursors, if you type something that matches `indentkeys`.
+
+Autoindentation is temporarily disabled in insert mode, but edited lines can be
+automatically reindented when exiting insert mode. This should be avoided for
+specific filetypes or special buffers, though. By default, autoreindentation is
+disabled, and you must reindent the lines by yourself. You can enable it
+globally or for single filetypes, or configure exclusions:
+
+|Setting|Default|Notes|
+|----------------------|----------------------|----------------------|
+|g:VM_reindent_all_filetypes|0|always reindent, except filetypes in g:VM_no_reindent_filetype|
+|g:VM_reindent_filetype     |[]|always reindent these filetypes, even if setting above is 0|
+|g:VM_no_reindent_filetype  |['text', 'markdown']|never reindent these filetypes|
 

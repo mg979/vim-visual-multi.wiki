@@ -72,7 +72,7 @@ Pasting follows some special rules:
 ![Imgur](https://i.imgur.com/mCqWttW.gif)
 ![Imgur](https://i.imgur.com/QeWOPv6.gif)
 
-You can select all occurrences of a given text by pressing <kbd>M-A</kbd>
+You can select all occurrences of a given text by pressing <kbd>leader-A</kbd>
 
 * if pressed in normal mode with no region under the cursor, it will select all
   occurrences of the word under it, and only whole word matches will be
