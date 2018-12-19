@@ -33,9 +33,20 @@ You can align regions in three different ways:
 
 ### Numbering
 
-![Imgur](https://i.imgur.com/K3MDnVH.gif)
+![Imgur](https://i.imgur.com/mFEbh54.gif)
 
-Adding to this, if in the expression start > stop, the order is reversed.
+This command adds numbers before or after each cursor/region. It accepts an expression,
+that can be made of 1 to 3 terms, separated by `/`:
+
+The *first term* is always the **starting number**, and if `[count]` is given, it will be set to
+this number.
+
+The other two terms are optional, and are the **step** (default 1) and the **separator**
+(default none). Both the starting number and the step can be negative.
+
+Mappings are <kbd>zn</kbd> to add *before* the cursor/region, <kbd>zN</kbd> to append the
+numbers. The separator is placed *before* the number when appending, *after* the number in
+the opposite case.
 
 ----------------------------------------
 
