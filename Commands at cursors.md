@@ -1,6 +1,7 @@
 <!-- vim-markdown-toc GFM -->
 
 * [Mappings](#mappings)
+* [Dot command](#dot-command)
 * [Normal commands](#normal-commands)
 * [Visual commands](#visual-commands)
 * [Ex commands](#ex-commands)
@@ -32,15 +33,31 @@ Most commands that you can run at regions start with <kbd>z</kbd>.  Mappings:
 
 |||
 |-----------------|------------------|
+| <kbd>.</kbd>    |  Run Dot	     |
 | <kbd>zz</kbd>	  |  Run Normal      |
 | <kbd>zv</kbd>   |  Run Visual	     |
 | <kbd>zx</kbd>   |  Run Ex	         |
 | <kbd>z@</kbd>   |  Run Macro	     |
-| <kbd>z.</kbd>   |  Run Dot	     |
 | <kbd>Z</kbd>	  |  Run Last Normal |
 | <kbd>zV</kbd>   |  Run Last Visual |
 | <kbd>C-z</kbd>  |  Run Last Ex     |
 
+
+----------------------------------------
+
+#### Dot command
+
+![Imgur](https://i.imgur.com/wt9DTE3.gif)
+
+The *dot* command works under certain conditions. If you edit something outside
+of VM, then enter VM and press `.`, the last edit is repeated. This works as in
+vim, because you're essentially running a macro.
+
+What doesn't work, is to repeat a change that you did *inside* VM, because most
+VM commands are split into multiple edits and as such are not repeatable.  One
+exception is the `delete` command run at cursors (`dw` etc), that is
+repeatable. The way it should be used is anyway the first one: make a change
+outside VM, then you can repeat it at cursors with `dot (.)`.
 
 ----------------------------------------
 
