@@ -38,9 +38,9 @@ for mappings.
 ### Master and test branches
 
 **Important**: The master branch could be behind the [test branch](https://github.com/mg979/vim-visual-multi/tree/test).  
-**Currently recommended branch**: *test*
+**Currently recommended branch**: *master*
 
-Mappings have been reworked in the test branch. This wiki reflects these changes.
+Mappings have been reworked rather recently. This wiki reflects these changes.
 
 Many mappings in this wiki aren't up to date, but you can press <kbd>F1</kbd> after VM has
 started, to see what your current mappings are. This should make it easier use the plugin.

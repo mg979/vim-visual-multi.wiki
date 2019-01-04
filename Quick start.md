@@ -1,7 +1,8 @@
 <!-- vim-markdown-toc GFM -->
 
 * [Adding cursors vertically](#adding-cursors-vertically)
-* [C-n selects word under cursor](#c-n-selects-word-under-cursor)
+* [Select word or subword under cursor](#select-word-or-subword-under-cursor)
+* [Cursor mode vs Extend mode](#cursor-mode-vs-extend-mode)
 * [Find operator](#find-operator)
 * [Using the mouse](#using-the-mouse)
 * [Working with visual selections](#working-with-visual-selections)
@@ -32,15 +33,27 @@ would have typed f\ to reposition cursors on the backslash.
 
 ----------------------------------------
 
-### C-n selects word under cursor
+### Select word or subword under cursor
+
+The basic mapping is `C-n`, it works from normal mode (selecting a whole word)
+or visual mode (selecting a subword, without word boundaries).
+
+To create selections as in other editors, you could enable `Shift-Arrows`
+mappings, or replace `C-n` with `C-d`.
+
+```vim
+let g:VM_maps = {}
+let g:VM_maps['Find Under']         = '<C-d>'           " replace C-n
+let g:VM_maps['Find Subword Under'] = '<C-d>'           " replace visual C-n
+let g:VM_maps["Select l"]           = '<S-Right>'       " start selecting left
+let g:VM_maps["Select h"]           = '<S-Left>'        " start selecting right
+```
 
 ![Imgur](https://i.imgur.com/RUxlgYo.gif)
 
 Here I use S-Right to select part of a word, then C-n to find next occurrences
 of that pattern, C-s to skip them, `Q` to remove a region. You can also use `]`
 and `q`, instead of C-n/C-s.
-
-*Warning*: `Shift-Arrows` mappings are not enabled by default.
 
 C-n will select a word with word boundaries, unless pressed on an existing
 selection as in the case shown in the picture. Also note that if you move to a
@@ -74,6 +87,14 @@ You can also use these mappings, after VM has started:
 
 ----------------------------------------
 
+### [Cursor mode vs Extend mode](https://github.com/mg979/vim-visual-multi/wiki/1.-Cursor-mode-vs-Extend-mode)  
+
+This page explains the difference between the two main modes in VM: cursors (as
+when creating cursors vertically) and selections (as when selecting words with
+C-n).
+
+----------------------------------------
+
 ### [Find operator](https://github.com/mg979/vim-visual-multi/wiki/Operators#find-operator)
 
 ![Imgur](https://i.imgur.com/DN6xP9x.gif)
@@ -104,11 +125,11 @@ column, until the clicked line.
 
 ![Imgur](https://i.imgur.com/jMnidfc.gif)
 
-Even for mouse-haters, using the mouse can be useful in certain cases (eg.
-quick
+Using the mouse can be useful in certain cases (eg. quick
 [transpositions](https://github.com/mg979/vim-visual-multi/wiki/Special-commands#text-transposition)).
 
 ----------------------------------------
 
 ### [Working with visual selections](https://github.com/mg979/vim-visual-multi/wiki/Visual)
 
+This page explains how to create cursors or selections from visual mode.
