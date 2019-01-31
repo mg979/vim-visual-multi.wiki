@@ -39,10 +39,10 @@ dog cat dog          cat dog cat
 
 ```vim
 fun! VM_mass_transpose()
-  if !g:VM.is_active | return | endif
+  if !g:Vm.is_active | return | endif
 
   let VM = b:VM_Selection
-  if len(VM.Regions) == 1 || !g:VM.extend_mode
+  if len(Vm.Regions) == 1 || !g:Vm.extend_mode
     echo "Not possible"
     return
   endif

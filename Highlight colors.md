@@ -13,10 +13,10 @@
 
 By default, VM uses the following highlight groups:
 
-    let g:VM.hi.extend = get(g:, 'VM_Selection_hl',     'Visual')
-    let g:VM.hi.mono   = get(g:, 'VM_Mono_Cursor_hl',   'DiffChange')
-    let g:VM.hi.insert = get(g:, 'VM_Ins_Mode_hl',      'Pmenu')
-    let g:VM.hi.cursor = get(g:, 'VM_Normal_Cursor_hl', 'ToolbarLine')
+    VM_Selection_hl       Visual
+    VM_Mono_Cursor_hl     DiffChange
+    VM_Ins_Mode_hl        Pmenu
+    VM_Normal_Cursor_hl   ToolbarLine
 
 You can either leave it like that, or:
 

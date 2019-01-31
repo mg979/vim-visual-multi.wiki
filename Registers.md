@@ -9,7 +9,7 @@
 
 #### Using registers
 
-VM has its own set of specific registers, stored in the *g:VM.registers* global
+VM has its own set of specific registers, stored in the *g:Vm.registers* global
 variable. This variable holds a dictionary, where each key is a register, and
 the values are lists of text, one for each yanked region.
 
