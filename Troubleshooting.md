@@ -1,27 +1,14 @@
 <!-- vim-markdown-toc GFM -->
 
-* [Command line height](#command-line-height)
 * [Performance](#performance)
 * [Disappearing highlight matches](#disappearing-highlight-matches)
+* [Command line height](#command-line-height)
 * [Plugins compatibility/issues](#plugins-compatibilityissues)
-    * [YouCompleteMe and other autocompletion plugins](#youcompleteme-and-other-autocompletion-plugins)
-    * [Ultisnips](#ultisnips)
+    * [Autocompletion plugins](#autocompletion-plugins)
+    * [Snippet plugins](#snippet-plugins)
     * [Disable a plugin while running VM](#disable-a-plugin-while-running-vm)
 
 <!-- vim-markdown-toc -->
-
-------------
-
-### Command line height
-
-VM prints the infoline in the command line, and this can trigger bothersome
-`Press ENTER to continue` messages, if your `cmdheight` is set to 1 and your
-horizontal resolution isn't large enough.
-
-By default, `cmdheight` is set to 2 while VM is active. You can set it to a
-higher/lower value by setting:
-
-    let g:VM_cmdheight = 3
 
 ------------
 
@@ -62,9 +49,26 @@ option (about 20% slower).
 
 ------------
 
+### Command line height
+
+If the infoline is not set to manual (`g:VM_manual_infoline`), VM always prints the
+infoline in the command line, and this can trigger bothersome `Press ENTER to continue`
+messages, if your `cmdheight` is set to 1 and your horizontal resolution isn't large
+enough.
+
+In this case, by default, `cmdheight` is set to 2 while VM is active. You can set it to
+a higher/lower value by setting:
+
+    let g:VM_cmdheight = 3
+
+------------
+
 ### Plugins compatibility/issues
 
-#### YouCompleteMe and other autocompletion plugins
+#### Autocompletion plugins
+
+If you use deoplete.vim, automatic completion popup is disabled. Manual completion is
+required, therefore press Tab to show the autocompletion popup.
 
 If you use YouCompleteMe, when entering insert mode, cursor selection is forced
 to the first one in the current line. If you encounter issues with other
@@ -72,11 +76,11 @@ autocompletion plugins, you can try to set:
 
     let g:VM_use_first_cursor_in_line = 1
 
-#### Ultisnips
+#### Snippet plugins
 
-Currently Ultisnips doesn't play nice with this plugin. It would be maybe
-possible to make it work with single-line snippets, with a single field, but
-probably not more than that.
+Currently snippet plugins doesn't play nice with this plugin. It would be maybe possible
+to make it work with single-line snippets, with a single field, but probably not more than
+that. On the other hand, abbreviations work inside VM.
 
 #### Disable a plugin while running VM
 
