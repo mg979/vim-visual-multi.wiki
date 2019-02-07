@@ -8,6 +8,9 @@
 * [Replace pattern in regions](#replace-pattern-in-regions)
 * [Remove pattern from regions](#remove-pattern-from-regions)
 * [Transform regions with expression](#transform-regions-with-expression)
+* [Filter regions](#filter-regions)
+    * [Filter regions by pattern or expression](#filter-regions-by-pattern-or-expression)
+    * [Filter lines with regions to a new buffer](#filter-lines-with-regions-to-a-new-buffer)
 * [Remove every n regions](#remove-every-n-regions)
 
 <!-- vim-markdown-toc -->
@@ -136,6 +139,26 @@ For example:
 | `%t." ".%i." / ".%n` 	        | will append `index / total` to the region's text |
 | `%i%2 ? %t : toupper(%t)`	| will make uppercase all odd regions (1,3,5...)   |
 | `%i%3-2 ? %t : ''`	        | will delete every third region                   |
+
+----------------------------------------
+
+### Filter regions
+
+These commands can be accessed from the `Tools Menu` (`leader-x`).
+
+#### Filter regions by pattern or expression
+
+By pressing `C-x`, you can cycle filtering by:
+
+* pattern: only accept regions that match the pattern
+* !pattern: remove regions that match the pattern
+* expression: expression matching is the same as described in the section above
+
+#### Filter lines with regions to a new buffer
+
+This command will open a new buffer and paste all lines that contain regions. You can
+edit the buffer and press `leader-w` to save back the changes to the original buffer.
+Be careful!
 
 ----------------------------------------
 
