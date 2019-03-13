@@ -87,25 +87,38 @@ that. On the other hand, abbreviations work inside VM.
 If some plugin gives you trouble, you can post an issue about it, but you can
 also add to your `vimrc` something like this:
 
-```vim let g:VM_plugins_compatibilty = {
-                \'AutoPairs': {
-                                \'var': 'b:autopairs_enabled',
-                                \'maps': 'call AutoPairsInit()',
-                                \'enable': 'let b:autopairs_enabled = 1',
-                                \'disable': 'let b:autopairs_enabled = 0'}
+```vim
+fun! VM_Start()
+  "This only works in devel branch, currently
+  HighlightedyankOff
+endfun
+
+fun! VM_exit()
+  HighlightedyankOn
+endfun
+```
+
+Or something like this:
+```vim
+let g:VM_plugins_compatibilty = {
+    \'AutoPairs': {
+    \   'var': 'b:autopairs_enabled',
+    \   'maps': 'call AutoPairsInit()',
+    \   'enable': 'let b:autopairs_enabled = 1',
+    \   'disable': 'let b:autopairs_enabled = 0'}
 \}
 ```
 
 This is just an example. Keys explained:
 
 * `var`: the only necessary key, it's the variable that is checked to see if
-* the plugin is loaded (eg. `g:loaded_plugin_name`) `disable`: the command run
-* when VM starts and the plugin must be disabled
-* `enable`: the command to reenable the plugin on VM exit `maps`: the command
-* run when exiting VM, if plugin mappings must be reinitialized.
+  the plugin is loaded (eg. `g:loaded_plugin_name`)
+* `disable`: the command run when VM starts and the plugin must be disabled
+* `enable`: the command to reenable the plugin on VM exit
+* `maps`: the command run when exiting VM, if plugin mappings must be reinitialized.
 * `ft`: a list of filetypes, if you want the plugin disabled (and especially
-* reenabled) only for those ones.  `matches`: if the highlight matches should
-* be restored after exiting VM
+  reenabled) only for those ones.
+* `matches`: if the highlight matches should be restored after exiting VM
 
 `AutoPairs`, `CtrlSF`, `deoplete`, `indentLine` and `YouCompleteMe` have
 built-in support and you shouldn't need to make adjustments.

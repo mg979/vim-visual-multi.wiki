@@ -17,7 +17,6 @@
 [Insert mode](https://github.com/mg979/vim-visual-multi/wiki/Insert-mode)  
 [Search](https://github.com/mg979/vim-visual-multi/wiki/Search)  
 [Highlight colors](https://github.com/mg979/vim-visual-multi/wiki/Highlight-colors)  
-[Mappings](https://github.com/mg979/vim-visual-multi/wiki/Mappings)  
 [Miscellaneous commands](https://github.com/mg979/vim-visual-multi/wiki/Miscellaneous-commands)  
 [API](https://github.com/mg979/vim-visual-multi/wiki/Api)  
 [Credits](https://github.com/mg979/vim-visual-multi/wiki/Credits)  
