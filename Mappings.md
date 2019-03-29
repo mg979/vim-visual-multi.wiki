@@ -4,8 +4,8 @@
 * [Help inside VM](#help-inside-vm)
 * [VM Leader](#vm-leader)
 * [Permanent mappings](#permanent-mappings)
-* [Buffer mappings](#buffer-mappings)
 * [Mouse mappings](#mouse-mappings)
+* [Buffer mappings](#buffer-mappings)
 * [Customization](#customization)
 * [Full mappings list](#full-mappings-list)
 
@@ -26,22 +26,19 @@ with all your currently active keybindings (also your custom ones).
 ## VM Leader
 
 Since there are many mappings, most of them are applied as `<buffer>` mappings when VM is
-started, and removed on exit. There is still the chance of conflicts, and these can be
-especially bad if they involve buffer mappings, because _they will be replaced, but not
-restored_, therefore some buffer mapping can stop working after exiting VM.
+started, and removed on exit. VM won't replace buffer mappings that have already been
+defined, but it will warn you if it can't map a key because of this.
 
-In this case it can be useful to define a leader that is specific to VM. You can do so by
-setting:
+To minimize chances for conflicts, a leader that is specific to VM is defined. The
+default is `\\` (two backslashes), but you can change it by setting:
 
 	let g:VM_leader = {your VM leader}
 
-All mappings that you see in this wiki that use `<leader>` will use this leader instead.
+All mappings that you see in this wiki that use `leader-` will use this leader instead.
 
-Note that if you use Spacebar as leader, `VM_leader` will default to \\. This happens
-because `Space` is used to toggle VM mappings inside VM itself, and it can't be remapped.
-
-Otherwise `VM_leader` will default to your standard leader, unless you specify it in your
-vimrc.
+Note that you won't be able to use `,` as `VM_leader`, unless you remap the `,` VM key,
+because otherwise the `,` will take precedence over other mappings that use `,` as
+leader.
 
 ----------------------------------------
 
@@ -54,24 +51,39 @@ __*Permanent mappings*__ are the ones that are always active. By default the fol
 | <kbd>C-n</kbd>                            | adds a word under cursor, keep pressing to find next occurrence            |
 | <kbd>C-Down</kbd> / <kbd>C-Up</kbd>       | start adding cursors downwards/upwards, skipping empty lines               |
 | <kbd>leader-A</kbd>                       | select all words in the file                                               |
-| <kbd>g/</kbd>                             | start regex search                                                         |
-| <kbd>g Space</kbd>                        | add cursor at position                                                     |
-| <kbd>gs</kbd>                             | select operator: eg. gs$ will select until end of line                     |
+| <kbd>leader-/</kbd>                       | start regex search                                                         |
+| <kbd>leader-\\</kbd>                      | add cursor at position                                                     |
 
 Some other permanent mappings work from visual mode:
 
 |                                           |                                                                            |
 |-------------------------------------------|----------------------------------------------------------------------------|
-| <kbd>C-n</kbd>                            | add the visually selected pattern                                          |
-| <kbd>C-a</kbd>                            | add the visually selected region                                           |
-| <kbd>C-f</kbd>                            | find all current search patterns (from the `/` register)                   |
-| <kbd>C-c</kbd>                            | create a column of cursors                                                 |
+| <kbd>C-n</kbd>                            | add the visually selected region (as a new pattern)                        |
+| <kbd>leader-a</kbd>                       | add the visually selected region (without adding a pattern)                |
+| <kbd>leader-f</kbd>                       | find all current search patterns (from the `/` register)                   |
+| <kbd>leader-c</kbd>                       | create a column of cursors                                                 |
 
 You can disable them by setting:
 
     let g:VM_default_mappings = 0
 
 At that point you're left with a single permanent mapping (`<C-n>` for selecting words).
+
+----------------------------------------
+
+## Mouse mappings
+
+Mouse mappings aren't enabled by default, you can do so by setting:
+
+    let g:VM_mouse_mappings = 1
+
+They are:
+
+|                            |                                 |
+|----------------------------|---------------------------------|
+| <kbd>C-LeftMouse</kbd>     | add cursor at clicked position  |
+| <kbd>C-RightMouse</kbd>    | select clicked word             |
+| <kbd>M-C-RightMouse</kbd>  | create column of cursors        |
 
 ----------------------------------------
 
@@ -84,14 +96,14 @@ commands.
 
 Main controls:
 
-|                      |                                                                       | 
-|----------------------|-----------------------------------------------------------------------| 
-| <kbd>Tab</kbd>       | switch between *cursor* and *extend* mode.                            |
-| <kbd>Spacebar</kbd>  | disable/enable all mappings while staying in VM                       |
-| <kbd>Enter</kbd>     | toggle 'Only' mode (motions will work with the current region only)   |
-| <kbd>motions</kbd>   | move cursors (cursor mode) or extend selection (extend mode)          |
-| <kbd>C-c</kbd>       | change case setting                                                   |
-| <kbd>C-w</kbd>       | toggle whole word search                                              |
+|                             |                                                                       | 
+|-----------------------------|-----------------------------------------------------------------------| 
+| <kbd>Tab</kbd>              | switch between *cursor* and *extend* mode.                            |
+| <kbd>motions</kbd>          | move cursors (cursor mode) or extend selection (extend mode)          |
+| <kbd>leader-Spacebar</kbd>  | disable/enable all mappings while staying in VM                       |
+| <kbd>leader-Enter</kbd>     | toggle 'Only' mode (motions will work with the current region only)   |
+| <kbd>leader-c</kbd>         | change case setting                                                   |
+| <kbd>leader-w</kbd>         | toggle whole word search                                              |
 
 Region cycling and removal:
 
@@ -111,24 +123,9 @@ Operators:
 |                      |                                 |
 |----------------------|---------------------------------|
 | <kbd>y/d/c</kbd>     | operators at cursors            |
-| <kbd>s</kbd>         | select operator                 |
 | <kbd>m</kbd>         | find operator                   |
-
-Commands that use `leader`:
-
-|                      |                                   |
-|----------------------|-----------------------------------|
-| <kbd>leader-t</kbd>  | Transpose                         |
-| <kbd>leader-a</kbd>  | Align cursors                     |
-| <kbd>leader-s</kbd>  | Split regions with pattern        |
-| <kbd>leader-e</kbd>  | Transform regions with expression |
-| <kbd>leader-r</kbd>  | Rewrite last pattern              |
-| <kbd>leader-m</kbd>  | Merge regions                     |
-| <kbd>leader-d</kbd>  | Duplicate regions                 |
-| <kbd>leader-"</kbd>  | Show VM registers                 |
-| <kbd>leader-c</kbd>  | Case conversion menu              |
-| <kbd>leader-x</kbd>  | Tools menu                        |
-| <kbd>leader-S</kbd>  | Search menu                       |
+| <kbd>s</kbd>         | select operator (from regions)  |
+| <kbd>leader-gs</kbd> | select operator (new region)    |
 
 Special commands:
 
@@ -136,47 +133,50 @@ Special commands:
 |----------------------|---------------------------------|
 | <kbd>R</kbd>         | Replace pattern in regions      |
 | <kbd>S</kbd>         | Surround (requires plugin)      |
-| <kbd>M</kbd>         | Toggle Multiline                |
-| <kbd>+/-</kbd>       | Increase/Decrease numbers       |
-| <kbd>M-S ⇐ ⇒</kbd>   | Text shift left and right       |
-| <kbd>F1</kbd>        | Help                            |
+| <kbd>C-a</kbd>       | Increase numbers                |
+| <kbd>C-x</kbd>       | Decrease numbers                |
+| <kbd>M-S ⇐ ⇒</kbd>   | Text move left and right        |
 
-Commands that use `z`:
+Commands that use `leader`:
+
+|                      |                                    |
+|----------------------|------------------------------------|
+| <kbd>leader-c</kbd>  | Change case setting                |
+| <kbd>leader-w</kbd>  | Toggle whole word search           |
+| <kbd>leader-t</kbd>  | Transpose                          |
+| <kbd>leader-a</kbd>  | Align cursors                      |
+| <kbd>leader-s</kbd>  | Split regions with pattern         |
+| <kbd>leader-f</kbd>  | Filter regions with pattern        |
+| <kbd>leader-e</kbd>  | Transform regions with expression  |
+| <kbd>leader-r</kbd>  | Rewrite last pattern               |
+| <kbd>leader-m</kbd>  | Merge regions                      |
+| <kbd>leader-d</kbd>  | Duplicate regions                  |
+| <kbd>leader-"</kbd>  | Show VM registers                  |
+| <kbd>leader-\`</kbd> | Tools menu                         |
+| <kbd>leader-C</kbd>  | Case conversion menu               |
+| <kbd>leader-S</kbd>  | Search menu                        |
+| <kbd>leader-M</kbd>  | Toggle Multiline                   |
+| <kbd>leader-F1</kbd> | Help                               |
+
+More commands that use `leader`:
 
 |                      |                                   |
 |----------------------|-----------------------------------|
-| <kbd>zz</kbd>	       | Run Normal                        |
-| <kbd>zv</kbd>        | Run Visual	                       |
-| <kbd>zx</kbd>        | Run Ex	                           |
-| <kbd>z@</kbd>        | Run Macro	                       |
-| <kbd>z.</kbd>        | Run Dot	                       |
-| <kbd>Z</kbd>	       | Run Last Normal                   |
-| <kbd>zV</kbd>        | Run Last Visual                   |
-| <kbd>C-z</kbd>       | Run Last Ex                       |
-| <kbd>z-</kbd>        | Shrink regions by 1               |
-| <kbd>z+</kbd>        | Enlarge regions by 1              |
-| <kbd>z<</kbd>        | Align by Char                     |
-| <kbd>z></kbd>        | Align with Regex                  |
-| <kbd>zn</kbd>        | Numbers (insert)                  |
-| <kbd>zN</kbd>        | Numbers (append)                  |
-| <kbd>z0n</kbd>       | Numbers (insert) (start from 0)   |
-| <kbd>z0N</kbd>       | Numbers (append) (start from 0)   |
-
-----------------------------------------
-
-## Mouse mappings
-
-Mouse mappings aren't enabled by default, you can do so by setting:
-
-    let g:VM_mouse_mappings = 1
-
-They are:
-
-|                            |                                 |
-|----------------------------|---------------------------------|
-| <kbd>C-LeftMouse</kbd>     | add cursor at clicked position  |
-| <kbd>C-RightMouse</kbd>    | select clicked word             |
-| <kbd>M-C-RightMouse</kbd>  | create column of cursors        |
+| <kbd>leader-z</kbd>  | Run Normal                        |
+| <kbd>leader-v</kbd>  | Run Visual	                       |
+| <kbd>leader-x</kbd>  | Run Ex	                           |
+| <kbd>leader-Z</kbd>  | Run Last Normal                   |
+| <kbd>leader-V</kbd>  | Run Last Visual                   |
+| <kbd>leader-X</kbd>  | Run Last Ex                       |
+| <kbd>leader-@</kbd>  | Run Macro	                       |
+| <kbd>leader--</kbd>  | Shrink regions by 1               |
+| <kbd>leader-+</kbd>  | Enlarge regions by 1              |
+| <kbd>leader-<</kbd>  | Align by Char                     |
+| <kbd>leader-></kbd>  | Align with Regex                  |
+| <kbd>leader-n</kbd>  | Numbers (insert)                  |
+| <kbd>leader-N</kbd>  | Numbers (append)                  |
+| <kbd>leader-0n</kbd> | Numbers (insert) (start from 0)   |
+| <kbd>leader-0N</kbd> | Numbers (append) (start from 0)   |
 
 ----------------------------------------
 
@@ -208,22 +208,23 @@ If you instead want to disable a specific mapping, set it to an empty string:
 
 ## Full mappings list
 
-These permanent mappings are enabled by default:
+Mappings with `\\` are meant prefixed by the `VM_leader`. These permanent mappings are
+enabled by default:
 
 ```vim
 let g:VM_maps['Find Under']                  = '<C-n>'
 let g:VM_maps['Find Subword Under']          = '<C-n>'
-let g:VM_maps["Select All"]                  = '<leader>A' 
-let g:VM_maps["Start Regex Search"]          = 'g/'
+let g:VM_maps["Select All"]                  = '\\A' 
+let g:VM_maps["Start Regex Search"]          = '\\/'
 let g:VM_maps["Add Cursor Down"]             = '<C-Down>'
 let g:VM_maps["Add Cursor Up"]               = '<C-Up>'
-let g:VM_maps["Add Cursor At Pos"]           = 'g<space>'
+let g:VM_maps["Add Cursor At Pos"]           = '\\\'
 
-let g:VM_maps["Visual Regex"]                = 'g/'
-let g:VM_maps["Visual All"]                  = '<leader>A' 
-let g:VM_maps["Visual Add"]                  = '<C-a>'
-let g:VM_maps["Visual Find"]                 = '<C-f>'
-let g:VM_maps["Visual Cursors"]              = '<C-c>'
+let g:VM_maps["Visual Regex"]                = '\\/'
+let g:VM_maps["Visual All"]                  = '\\A' 
+let g:VM_maps["Visual Add"]                  = '\\a'
+let g:VM_maps["Visual Find"]                 = '\\f'
+let g:VM_maps["Visual Cursors"]              = '\\c'
 ```
 
 You can disable them by setting:
@@ -238,19 +239,7 @@ let g:VM_maps["Select h"]                    = '<S-Left>'
 let g:VM_maps["Select Cursor Down"]          = '<M-C-Down>'
 let g:VM_maps["Select Cursor Up"]            = '<M-C-Up>'
 
-let g:VM_maps["Erase Regions"]               = 'gr'
-let g:VM_maps["Add Cursor At Word"]          = 'g<cr>'
-
-let g:VM_maps["Star"]                        = '*'
-let g:VM_maps["Hash"]                        = '#'
-let g:VM_maps["Visual Star"]                 = '*'
-let g:VM_maps["Visual Hash"]                 = '#'
-
-let g:VM_maps["Find I Word"]                 = 's]'
-let g:VM_maps["Find A Word"]                 = 's['
-let g:VM_maps["Find I Whole Word"]           = 's}'
-let g:VM_maps["Find A Subword"]              = 's]'
-let g:VM_maps["Find A Whole Subword"]        = 's['
+let g:VM_maps["Erase Regions"]               = '\\gr'
 
 let g:VM_maps["Mouse Cursor"]                = '<C-LeftMouse>'
 let g:VM_maps["Mouse Word"]                  = '<C-RightMouse>'
@@ -262,14 +251,7 @@ let g:VM_maps["Mouse Column"]                = '<M-C-RightMouse>'
 These buffer mappings are enabled by default:
 
 ```vim
-let g:VM_maps["Skip Region"]                 = '<C-s>'
-let g:VM_maps["Visual Subtract"]             = '<C-s>'
-let g:VM_maps["Case Setting"]                = '<c-c>'
-let g:VM_maps["Toggle Whole Word"]           = '<c-w>'
-
 let g:VM_maps["Switch Mode"]                 = '<Tab>'
-let g:VM_maps["Toggle Block"]                = '<BS>'
-let g:VM_maps["Toggle Only This Region"]     = '<CR>'
 
 let g:VM_maps["Find Next"]                   = ']'
 let g:VM_maps["Find Prev"]                   = '['
@@ -277,56 +259,88 @@ let g:VM_maps["Goto Next"]                   = '}'
 let g:VM_maps["Goto Prev"]                   = '{'
 let g:VM_maps["Seek Next"]                   = '<C-f>'
 let g:VM_maps["Seek Prev"]                   = '<C-b>'
+let g:VM_maps["Skip Region"]                 = '<C-s>'
+let g:VM_maps["Alt Skip"]                    = 'q'
+let g:VM_maps["Remove Region"]               = 'Q'
 let g:VM_maps["Invert Direction"]            = 'o'
 let g:VM_maps["Find Operator"]               = "m"
-let g:VM_maps["Remove Region"]               = 'Q'
-let g:VM_maps["Toggle Multiline"]            = 'M'
 let g:VM_maps["Surround"]                    = 'S'
-let g:VM_maps["Remove Last Region"]          = '<C-q>'
-let g:VM_maps["Show Help"]                   = '<F1>'
 
-let g:VM_maps["Tools Menu"]                  = '<leader>x'
-let g:VM_maps["Show Registers"]              = '<leader>"'
-let g:VM_maps["Case Conversion Menu"]        = '<leader>c'
-let g:VM_maps["Search Menu"]                 = '<leader>S'
-let g:VM_maps["Rewrite Last Search"]         = '<leader>r'
-let g:VM_maps["Merge Regions"]               = '<leader>m'
-let g:VM_maps["Transpose"]                   = '<leader>t'
-let g:VM_maps["Duplicate"]                   = '<leader>d'
-let g:VM_maps["Align"]                       = '<leader>a'
-let g:VM_maps["Split Regions"]               = '<leader>s'
+let g:VM_maps["Tools Menu"]                  = '\\`'
+let g:VM_maps["Show Registers"]              = '\\"'
+let g:VM_maps["Case Setting"]                = '\\c'
+let g:VM_maps["Toggle Whole Word"]           = '\\w'
+let g:VM_maps["Transpose"]                   = '\\t'
+let g:VM_maps["Align"]                       = '\\a'
+let g:VM_maps["Duplicate"]                   = '\\d'
+let g:VM_maps["Rewrite Last Search"]         = '\\r'
+let g:VM_maps["Merge Regions"]               = '\\m'
+let g:VM_maps["Split Regions"]               = '\\s'
+let g:VM_maps["Remove Last Region"]          = '\\q'
+let g:VM_maps["Case Conversion Menu"]        = '\\C'
+let g:VM_maps["Search Menu"]                 = '\\S'
 
-let g:VM_maps["Run Normal"]                  = 'zz'
-let g:VM_maps["Run Last Normal"]             = 'Z'
-let g:VM_maps["Run Visual"]                  = 'zv'
-let g:VM_maps["Run Last Visual"]             = '<M-z>'
-let g:VM_maps["Run Ex"]                      = 'zx'
-let g:VM_maps["Run Last Ex"]                 = '<C-z>'
-let g:VM_maps["Run Macro"]                   = 'z@'
-let g:VM_maps["Align Char"]                  = 'z<'
-let g:VM_maps["Align Regex"]                 = 'z>'
-let g:VM_maps["Numbers"]                     = 'zn'
-let g:VM_maps["Numbers Append"]              = 'zN'
-let g:VM_maps["Zero Numbers"]                = 'z0n'
-let g:VM_maps["Zero Numbers Append"]         = 'z0N'
-let g:VM_maps["Shrink"]                      = "z-"
-let g:VM_maps["Enlarge"]                     = "z+"
+let g:VM_maps["Run Normal"]                  = '\\z'
+let g:VM_maps["Run Last Normal"]             = '\\Z'
+let g:VM_maps["Run Visual"]                  = '\\v'
+let g:VM_maps["Run Last Visual"]             = '\\V'
+let g:VM_maps["Run Ex"]                      = '\\x'
+let g:VM_maps["Run Last Ex"]                 = '\\X'
+let g:VM_maps["Run Macro"]                   = '\\@'
+let g:VM_maps["Align Char"]                  = '\\<'
+let g:VM_maps["Align Regex"]                 = '\\>'
+let g:VM_maps["Numbers"]                     = '\\n'
+let g:VM_maps["Numbers Append"]              = '\\N'
+let g:VM_maps["Zero Numbers"]                = '\\0n'
+let g:VM_maps["Zero Numbers Append"]         = '\\0N'
+let g:VM_maps["Shrink"]                      = "\\-"
+let g:VM_maps["Enlarge"]                     = "\\+"
+
+let g:VM_maps["Toggle Block"]                = '\\<BS>'
+let g:VM_maps["Toggle Only This Region"]     = '\\<CR>'
+let g:VM_maps["Show Help"]                   = '\\<F1>'
+let g:VM_maps["Toggle Multiline"]            = '\\M'
+let g:VM_maps["Visual Subtract"]             = '\\s'
+
+```
+
+Other mappings:
+
+```vim
+let g:VM_maps["D"]                           = 'D'
+let g:VM_maps["Y"]                           = 'Y'
+let g:VM_maps["x"]                           = 'x'
+let g:VM_maps["X"]                           = 'X'
+let g:VM_maps["J"]                           = 'J'
+let g:VM_maps["~"]                           = '~'
+let g:VM_maps["Del"]                         = '<del>'
+let g:VM_maps["Dot"]                         = '.'
+let g:VM_maps["Increase"]                    = '<C-a>'
+let g:VM_maps["Decrease"]                    = '<C-x>'
+let g:VM_maps["a"]                           = 'a'
+let g:VM_maps["A"]                           = 'A'
+let g:VM_maps["i"]                           = 'i'
+let g:VM_maps["I"]                           = 'I'
+let g:VM_maps["o"]                           = '\\o'
+let g:VM_maps["O"]                           = '\\O'
+let g:VM_maps["c"]                           = 'c'
+let g:VM_maps["C"]                           = 'C'
+let g:VM_maps["Yank"]                        = 'y'
+let g:VM_maps["Delete"]                      = 'd'
+let g:VM_maps["Replace"]                     = 'r'
+let g:VM_maps["Replace Pattern"]             = 'R'
+let g:VM_maps["p Paste Regions"]             = 'p'
+let g:VM_maps["P Paste Regions"]             = 'P'
+let g:VM_maps["p Paste Vimreg"]              = '\\p'
+let g:VM_maps["P Paste Vimreg"]              = '\\P'
 ```
 
 These buffer mappings are not enabled by default. The mapping provided is an example:
 
 ```vim
-let g:VM_maps["Erase Regions"]               = 'gr'
-let g:VM_maps["Add Cursor At Word"]          = 'g<cr>'
-let g:VM_maps["Star"]                        = '*'
-let g:VM_maps["Hash"]                        = '#'
-let g:VM_maps["Visual Star"]                 = '*'
-let g:VM_maps["Visual Hash"]                 = '#'
-let g:VM_maps["F2 Prev"]                     = '<F2>' 	        "same as Goto Next
-let g:VM_maps["F3 Next"]                     = '<F3>' 	        "same as Goto Prev
-let g:VM_maps["q Skip"]                      = 'q'		        "same as Skip Region
-let g:VM_maps["Merge To Eol"]                = '<S-End>'
-let g:VM_maps["Merge To Bol"]                = '<S-Home>'
+let g:VM_maps["Erase Regions"]               = '\\gr'
+let g:VM_maps["Alt Prev"]                    = '<F2>' 	        "same as Goto Next
+let g:VM_maps["Alt Next"]                    = '<F3>' 	        "same as Goto Prev
 let g:VM_maps["Move Right"]                  = '<M-S-Right>'
 let g:VM_maps["Move Left"]                   = '<M-S-Left>'
 
@@ -349,37 +363,6 @@ let g:VM_maps["This Motion h"]               = '<C-h>'
 let g:VM_maps["This Motion l"]               = '<C-l>'
 let g:VM_maps["This Select l"]               = '<M-Right>'
 let g:VM_maps["This Select h"]               = '<M-Left>'
-```
-
-Other cursor mode mappings:
-
-```vim
-let g:VM_maps["D"]                           = 'D'
-let g:VM_maps["Y"]                           = 'Y'
-let g:VM_maps["x"]                           = 'x'
-let g:VM_maps["X"]                           = 'X'
-let g:VM_maps["J"]                           = 'J'
-let g:VM_maps["~"]                           = '~'
-let g:VM_maps["Del"]                         = '<del>'
-let g:VM_maps["Dot"]                         = '.'
-let g:VM_maps["Increase"]                    = '+'
-let g:VM_maps["Decrease"]                    = '-'
-let g:VM_maps["a"]                           = 'a'
-let g:VM_maps["A"]                           = 'A'
-let g:VM_maps["i"]                           = 'i'
-let g:VM_maps["I"]                           = 'I'
-let g:VM_maps["o"]                           = '<leader>o'
-let g:VM_maps["O"]                           = '<leader>O'
-let g:VM_maps["c"]                           = 'c'
-let g:VM_maps["C"]                           = 'C'
-let g:VM_maps["Yank"]                        = 'y'
-let g:VM_maps["Delete"]                      = 'd'
-let g:VM_maps["Replace"]                     = 'r'
-let g:VM_maps["Replace Pattern"]             = 'R'
-let g:VM_maps["p Paste Regions"]             = 'p'
-let g:VM_maps["P Paste Regions"]             = 'P'
-let g:VM_maps["p Paste Normal"]              = '<leader>p'
-let g:VM_maps["P Paste Normal"]              = '<leader>P'
 ```
 
 Insert mode mappings:
