@@ -4,16 +4,15 @@
 * [Case setting](#case-setting)
 * [Region reselection](#region-reselection)
 * [Highlight groups](#highlight-groups)
+* [Custom commands](#custom-commands)
 * [Command aliases](#command-aliases)
-* [Command commands](#command-commands)
-* [Functions that run before macros/commands](#functions-that-run-before-macroscommands)
 * [Automatic reindentation](#automatic-reindentation)
 
 <!-- vim-markdown-toc -->
 
 ----------------------------------------
 
-#### Case setting
+### Case setting
 
 You can set the variable `g:VM_case_setting` to start VM with the preferred
 one. Your normal setting will be restored when VM exits.
@@ -23,26 +22,50 @@ current setting.
 
 ----------------------------------------
 
-#### Region reselection
+### Region reselection
 
 Normally the last selected region is reselected after exiting insert mode, or
 performing an operation. If you prefer the first region to be reselected:
 
-    let g:VM_reselect_first_always = 1 		"always, for all commands
-    let g:VM_reselect_first_insert = 1 		"only after insert mode
+    let g:VM_reselect_first_always = 1      "always, for all commands
+    let g:VM_reselect_first_insert = 1      "only after insert mode
 
 Remember that you can navigate cursors/regions with keys `{`, `}`.
 
 ----------------------------------------
 
-#### [Highlight groups](https://github.com/mg979/vim-visual-multi/wiki/Highlight-colors)
+### [Highlight groups](https://github.com/mg979/vim-visual-multi/wiki/Highlight-colors)
 
 If highlight doesn't work well on your current scheme, you can change  the
 groups used for highlighting.
 
 ----------------------------------------
 
-#### Command aliases
+### Custom commands
+
+You can also define __*custom commands*__ that will define their own \<Plug\>
+and \<buffer\> mapping. Syntax is:
+
+`let g:VM_custom_commands = { 'lhs': 'rhs', ... }`
+
+That will create:
+```vim
+nnoremap <Plug(VM-lhs)
+nmap <buffer><nowait><silent> lhs rhs
+```
+
+Example:
+
+```vim
+let g:VM_custom_commands = { '+': ":call b:VM_Selection.Edit.run_normal('<C-a>')\<cr>" }
+```
+
+The advantage is that buffer mappings for your custom commands will be created on VM
+start, and removed on VM exit.
+
+----------------------------------------
+
+### Command aliases
 
 You can define __*custom aliases*__ that can be used in the
 [run ex-command](https://github.com/mg979/vim-visual-multi/wiki/Commands-at-cursors#ex-commands)
@@ -50,92 +73,16 @@ command line. Example:
 
     let g:VM_commands_aliases = {'+': "normal! \<C-a>", '-': "normal! \<C-x>"}
 
-Then pressing `zx` and `+` or `-` in the command line will run the whole
-command at cursors. A *[count]* can be given, but:
+Then pressing `zx` and `+` or `-` in the command line will run the whole command at
+cursors. A *[count]* can be given, but:
 
-    3zx	-> Ex command? -> +			(this will work, running "normal! 3\<C-a>" at cursors)
-    zx	-> Ex command? -> normal! 3\<C-a>	(this will work, running "normal! 3\<C-a>" at cursors)
-    zx	-> Ex command? -> 3+			(this won't work, because alias "3+" isn't recognized)
-
-----------------------------------------
-
-#### Command commands
-
-You can also define __*custom commands*__ that will define their own \<Plug\>
-and \<buffer\> mapping. Example:
-
-```vim
-let g:VM_custom_commands = {'Add': ['+', ":call
-b:VM_Selection.Edit.run_normal('<C-a>', 0, 1, 0)<cr>"])
-```
-
-'Add' is the name of the new \<Plug\>, '+' is the normal mapping, the rest is
-the command that is called.  A complete API will be added later in this Wiki.
-
-----------------------------------------
-
-#### Functions that run before macros/commands
-
-If you want something to happen before normal/visual/ex commands are run,
-create two functions called `VM_before_auto()` and `VM_after_auto()`, that are
-run before and after commad execution.
-
-If you want something to happen before macros are run, create two functions
-called `VM_before_macro()` and `VM_after_macro()`, that are run before and
-after macro executions.  The previous functions are also run in the case of
-macros.
-
-For example, since in terminal vim macros don't play well with mappings that
-use the Alt key, I disable them before creating/running macros:
-
-```vim
-    fun! VM_before_macro()
-	if !has('nvim') && !g:alt_keys_disabled
-	    source ~/.vim/my_plugins/vim-alt-mappings/extra/disable.vim
-	endif
-    endfun
-
-    fun! VM_after_macro()
-	if !has('nvim') && g:alt_keys_disabled
-	    source ~/.vim/my_plugins/vim-alt-mappings/extra/enable.vim
-	endif
-    endfun
-```
-
-I also use these to disable vim-sneak during commands execution (it makes them
-slower and can break commands because it searches beyond current line):
-
-```vim
-    fun! VM_before_auto()
-	call MacroBefore()
-    endfun
-
-    fun! VM_after_auto()
-	call MacroAfter()
-    endfun
-
-    function! MacroBefore(...)
-	unmap f
-	unmap F
-	unmap t
-	unmap T
-	unmap ,
-	unmap ;
-    endfunction!
-
-    function! MacroAfter(...)
-	map f <Plug>Sneak_f
-	map F <Plug>Sneak_F
-	map t <Plug>Sneak_t
-	map T <Plug>Sneak_T
-	map , <Plug>Sneak_,
-	map ; <Plug>Sneak_;
-    endfunction!
-```
+    3zx -> Ex command? -> +                 (this will work, running "normal! 3\<C-a>" at cursors)
+    zx  -> Ex command? -> normal! 3\<C-a>   (this will work, running "normal! 3\<C-a>" at cursors)
+    zx  -> Ex command? -> 3+                (this won't work, because alias "3+" isn't recognized)
 
 ------------
 
-#### Automatic reindentation
+### Automatic reindentation
 
 Stopping reindentation is necessary because vim does it by itself and will
 break the cursors, if you type something that matches `indentkeys`.

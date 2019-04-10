@@ -114,14 +114,14 @@ You can enable some basic mouse mappings by setting:
 
 Or by adding them directly:
 
-    nmap   <C-LeftMouse>         <LeftMouse>g<Space>
-    nmap   <C-RightMouse>        <LeftMouse><C-n>
+    nmap   <C-LeftMouse>         <Plug>(VM-Mouse-Cursor)
+    nmap   <C-RightMouse>        <Plug>(VM-Mouse-Word)  
     nmap   <M-C-RightMouse>      <Plug>(VM-Mouse-Column)
 
-The first one will create a cursor at the clicked position.  The second one
-will select the clicked word.  
+The first one will create a cursor at the clicked position.  
+The second one will select the clicked word.  
 The last one will create a column of cursors, keeping the initial vertical
-column, until the clicked line.
+column, up to the clicked line.
 
 ![Imgur](https://i.imgur.com/jMnidfc.gif)
 

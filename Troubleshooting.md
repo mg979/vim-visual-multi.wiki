@@ -2,11 +2,11 @@
 
 * [Performance](#performance)
 * [Disappearing highlight matches](#disappearing-highlight-matches)
-* [Command line height](#command-line-height)
 * [Plugins compatibility/issues](#plugins-compatibilityissues)
     * [Autocompletion plugins](#autocompletion-plugins)
     * [Snippet plugins](#snippet-plugins)
-    * [Disable a plugin while running VM](#disable-a-plugin-while-running-vm)
+* [Command line height](#command-line-height)
+    * [Functions that run before macros/commands](#functions-that-run-before-macroscommands)
 
 <!-- vim-markdown-toc -->
 
@@ -49,6 +49,39 @@ option (about 20% slower).
 
 ------------
 
+### Plugins compatibility/issues
+
+The simplest way to handle conflicts is to disable/reenable a plugin when VM starts/ends.
+This is done by adding these two functions:
+
+```vim
+fun! VM_Start()
+  HighlightedyankOff
+endfun
+
+fun! VM_Exit()
+  HighlightedyankOn
+endfun
+```
+
+`CtrlSF`, `deoplete`, `indentLine` and `YouCompleteMe` have built-in support and you
+shouldn't need to make adjustments.
+
+#### Autocompletion plugins
+
+If you use YouCompleteMe, when entering insert mode, cursor selection is forced to the
+first one in the current line. If you encounter issues with other autocompletion plugins,
+you can try to set:
+
+    let g:VM_use_first_cursor_in_line = 1
+
+#### Snippet plugins
+
+Abbreviations and insert mode remappings that directly change the buffer, without leaving
+insert mode, these work inside VM. Snippets from plugins such as Ultisnip will not.
+
+------------
+
 ### Command line height
 
 If the infoline is not set to manual (`g:VM_manual_infoline`), VM always prints the
@@ -61,65 +94,64 @@ a higher/lower value by setting:
 
     let g:VM_cmdheight = 3
 
-------------
+----------------------------------------
 
-### Plugins compatibility/issues
+#### Functions that run before macros/commands
 
-#### Autocompletion plugins
+If you want something to happen before normal/visual/ex commands are run,
+create two functions called `VM_before_auto()` and `VM_after_auto()`, that are
+run before and after commad execution.
 
-If you use deoplete.vim, automatic completion popup is disabled. Manual completion is
-required, therefore press Tab to show the autocompletion popup.
+If you want something to happen before macros are run, create two functions
+called `VM_before_macro()` and `VM_after_macro()`, that are run before and
+after macro executions.  The previous functions are also run in the case of
+macros.
 
-If you use YouCompleteMe, when entering insert mode, cursor selection is forced
-to the first one in the current line. If you encounter issues with other
-autocompletion plugins, you can try to set:
-
-    let g:VM_use_first_cursor_in_line = 1
-
-#### Snippet plugins
-
-Currently snippet plugins doesn't play nice with this plugin. It would be maybe possible
-to make it work with single-line snippets, with a single field, but probably not more than
-that. On the other hand, abbreviations work inside VM.
-
-#### Disable a plugin while running VM
-
-If some plugin gives you trouble, you can post an issue about it, but you can
-also add to your `vimrc` something like this:
+For example, since in terminal vim macros don't play well with mappings that
+use the Alt key, I disable them before creating/running macros:
 
 ```vim
-fun! VM_Start()
-  "This only works in devel branch, currently
-  HighlightedyankOff
-endfun
+    fun! VM_before_macro()
+    if !has('nvim') && !g:alt_keys_disabled
+        source ~/.vim/my_plugins/vim-alt-mappings/extra/disable.vim
+    endif
+    endfun
 
-fun! VM_exit()
-  HighlightedyankOn
-endfun
+    fun! VM_after_macro()
+    if !has('nvim') && g:alt_keys_disabled
+        source ~/.vim/my_plugins/vim-alt-mappings/extra/enable.vim
+    endif
+    endfun
 ```
 
-Or something like this:
+I also use these to disable vim-sneak during commands execution (it makes them
+slower and can break commands because it searches beyond current line):
+
 ```vim
-let g:VM_plugins_compatibilty = {
-    \'AutoPairs': {
-    \   'var': 'b:autopairs_enabled',
-    \   'maps': 'call AutoPairsInit()',
-    \   'enable': 'let b:autopairs_enabled = 1',
-    \   'disable': 'let b:autopairs_enabled = 0'}
-\}
+    fun! VM_before_auto()
+    call MacroBefore()
+    endfun
+
+    fun! VM_after_auto()
+    call MacroAfter()
+    endfun
+
+    function! MacroBefore(...)
+    unmap f
+    unmap F
+    unmap t
+    unmap T
+    unmap ,
+    unmap ;
+    endfunction!
+
+    function! MacroAfter(...)
+    map f <Plug>Sneak_f
+    map F <Plug>Sneak_F
+    map t <Plug>Sneak_t
+    map T <Plug>Sneak_T
+    map , <Plug>Sneak_,
+    map ; <Plug>Sneak_;
+    endfunction!
 ```
-
-This is just an example. Keys explained:
-
-* `var`: the only necessary key, it's the variable that is checked to see if
-  the plugin is loaded (eg. `g:loaded_plugin_name`)
-* `disable`: the command run when VM starts and the plugin must be disabled
-* `enable`: the command to reenable the plugin on VM exit
-* `maps`: the command run when exiting VM, if plugin mappings must be reinitialized.
-* `ft`: a list of filetypes, if you want the plugin disabled (and especially
-  reenabled) only for those ones.
-* `matches`: if the highlight matches should be restored after exiting VM
-
-`AutoPairs`, `CtrlSF`, `deoplete`, `indentLine` and `YouCompleteMe` have
-built-in support and you shouldn't need to make adjustments.
 

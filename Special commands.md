@@ -144,7 +144,7 @@ For example:
 
 ### Filter regions
 
-These commands can be accessed from the `Tools Menu` (`leader-x`).
+These commands can be accessed from the `Tools Menu` (`leader-``).
 
 #### Filter regions by pattern or expression
 
