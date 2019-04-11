@@ -7,6 +7,7 @@
 * [Mouse mappings](#mouse-mappings)
 * [Buffer mappings](#buffer-mappings)
 * [Customization](#customization)
+* [Undo and Redo](#undo-and-redo)
 * [Full mappings list](#full-mappings-list)
 
 <!-- vim-markdown-toc -->
@@ -68,7 +69,7 @@ You can disable them by setting:
 
     let g:VM_default_mappings = 0
 
-At that point you're left with a single permanent mapping (`<C-n>` for selecting words).
+At that point you're left with a single permanent mapping (<kbd>C-n</kbd> for selecting words).
 
 ----------------------------------------
 
@@ -101,10 +102,6 @@ Main controls:
 |-----------------------------|-----------------------------------------------------------------------| 
 | <kbd>Tab</kbd>              | switch between *cursor* and *extend* mode.                            |
 | <kbd>motions</kbd>          | move cursors (cursor mode) or extend selection (extend mode)          |
-| <kbd>leader-Spacebar</kbd>  | disable/enable all mappings while staying in VM                       |
-| <kbd>leader-Enter</kbd>     | toggle 'Only' mode (motions will work with the current region only)   |
-| <kbd>leader-c</kbd>         | change case setting                                                   |
-| <kbd>leader-w</kbd>         | toggle whole word search                                              |
 
 Region cycling and removal:
 
@@ -140,24 +137,26 @@ Special commands:
 
 Commands that use `leader`:
 
-|                      |                                    |
-|----------------------|------------------------------------|
-| <kbd>leader-c</kbd>  | Change case setting                |
-| <kbd>leader-w</kbd>  | Toggle whole word search           |
-| <kbd>leader-t</kbd>  | Transpose                          |
-| <kbd>leader-a</kbd>  | Align cursors                      |
-| <kbd>leader-s</kbd>  | Split regions with pattern         |
-| <kbd>leader-f</kbd>  | Filter regions with pattern        |
-| <kbd>leader-e</kbd>  | Transform regions with expression  |
-| <kbd>leader-r</kbd>  | Rewrite last pattern               |
-| <kbd>leader-m</kbd>  | Merge regions                      |
-| <kbd>leader-d</kbd>  | Duplicate regions                  |
-| <kbd>leader-"</kbd>  | Show VM registers                  |
-| <kbd>leader-\`</kbd> | Tools menu                         |
-| <kbd>leader-C</kbd>  | Case conversion menu               |
-| <kbd>leader-S</kbd>  | Search menu                        |
-| <kbd>leader-M</kbd>  | Toggle Multiline                   |
-| <kbd>leader-F1</kbd> | Help                               |
+|                          |                                    |
+|--------------------------|------------------------------------|
+| <kbd>leader-c</kbd>      | Change case setting                |
+| <kbd>leader-w</kbd>      | Toggle whole word search           |
+| <kbd>leader-t</kbd>      | Transpose                          |
+| <kbd>leader-a</kbd>      | Align cursors                      |
+| <kbd>leader-s</kbd>      | Split regions with pattern         |
+| <kbd>leader-f</kbd>      | Filter regions with pattern        |
+| <kbd>leader-e</kbd>      | Transform regions with expression  |
+| <kbd>leader-r</kbd>      | Rewrite last pattern               |
+| <kbd>leader-m</kbd>      | Merge regions                      |
+| <kbd>leader-d</kbd>      | Duplicate regions                  |
+| <kbd>leader-"</kbd>      | Show VM registers                  |
+| <kbd>leader-\`</kbd>     | Tools menu                         |
+| <kbd>leader-C</kbd>      | Case conversion menu               |
+| <kbd>leader-S</kbd>      | Search menu                        |
+| <kbd>leader-M</kbd>      | Toggle Multiline                   |
+| <kbd>leader-F1</kbd>     | Help                               |
+| <kbd>leader-Space</kbd>  | toggle VM mappings                 |
+| <kbd>leader-Enter</kbd>  | toggle 'Only' mode                 |
 
 More commands that use `leader`:
 
@@ -204,6 +203,18 @@ let g:VM_maps["Select Cursor Up"]   = '<M-C-Up>'        " start selecting up
 If you instead want to disable a specific mapping, set it to an empty string:
 
     let g:VM_maps['Find Under']         = ''            " disable find under
+
+----------------------------------------
+
+## Undo and Redo
+
+This feature is not yet enabled by default: with it you can undo/redo changes made in VM,
+and the regions will be restored as well. You have to map the commands to make it work.
+
+```
+let g:VM_maps["Undo"] = 'u'
+let g:VM_maps["Redo"] = '<C-r>'
+```
 
 ----------------------------------------
 
@@ -339,6 +350,8 @@ let g:VM_maps["P Paste Vimreg"]              = '\\P'
 These buffer mappings are not enabled by default. The mapping provided is an example:
 
 ```vim
+let g:VM_maps["Undo"]                        = 'u'              "undo last and reselect
+let g:VM_maps["Redo"]                        = '<C-r>'          "redo last and reselect
 let g:VM_maps["Erase Regions"]               = '\\gr'
 let g:VM_maps["Alt Prev"]                    = '<F2>' 	        "same as Goto Next
 let g:VM_maps["Alt Next"]                    = '<F3>' 	        "same as Goto Prev

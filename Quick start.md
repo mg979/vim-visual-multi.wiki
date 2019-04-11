@@ -4,6 +4,7 @@
 * [Select word or subword under cursor](#select-word-or-subword-under-cursor)
 * [Cursor mode vs Extend mode](#cursor-mode-vs-extend-mode)
 * [Find operator](#find-operator)
+* [Undo/Redo](#undoredo)
 * [Using the mouse](#using-the-mouse)
 * [Working with visual selections](#working-with-visual-selections)
 
@@ -110,6 +111,16 @@ Here I use `C-n` to select a word, then `8mj` to select all occurrences in the
 8 lines below. VM must be started, <kbd>m</kbd> is the operator.  It works with
 motions/text objects, for example `mip`, selects all occurrences inside a
 paragraph, `mas` around a sentence, etc.
+
+----------------------------------------
+
+### Undo/Redo
+
+This feature is not yet enabled by default: with it you can undo/redo changes made in VM,
+and the regions will be restored as well. You have to map the commands to make it work.
+See [Mappings](https://github.com/mg979/vim-visual-multi/wiki/Mappings#undo-and-redo).
+
+![Imgur](https://i.imgur.com/ZBWrTn4.gif)
 
 ----------------------------------------
 
