@@ -5,15 +5,19 @@
 
 <!-- vim-markdown-toc -->
 
-You can use <kbd>C-r</kbd>, but it won't use VM special registries right now, while <kbd>C-v</kbd> will use the VM yanked content, if present.
+You can use <kbd>C-r</kbd>, but it won't use VM special registries right now, while
+<kbd>C-v</kbd> will use the VM yanked content, if present.
 
-Autocomplete should work without problems. Snippets are a different matter, and they don't seem to work (tried with Ultisnips).
+Autocomplete should work without problems. Snippets are a different matter, and they
+don't seem to work (tried with Ultisnips).
 
-Please consider that the plugin is not perfect (especially empty lines can occasionally cause some trouble).
+Please consider that the plugin is not perfect (especially empty lines can occasionally
+cause some trouble).
 
 ### Arrow keys
 
-_*Arrow keys*_ can be used to move, but only in the same line. If you need to move up or down, exit insert mode and use <kbd>j</kbd>/<kbd>k</kbd>.
+_*Arrow keys*_ can be used to move, but only in the same line. If you need to move up or
+down, exit insert mode and use <kbd>j</kbd>/<kbd>k</kbd>.
 
 |                      |                            |
 |----------------------|----------------------------|

@@ -55,6 +55,8 @@ Where 'value' is either:
 * `red`
 * a full highlight command (`hi ctermfg=x guifg=x` etc., read `help :hi`)
 
+Default is `underline`
+
 ----------------------------------------
 
 ### Selecting a theme

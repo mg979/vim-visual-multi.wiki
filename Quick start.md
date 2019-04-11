@@ -9,12 +9,19 @@
 
 <!-- vim-markdown-toc -->
 
+----------------------------------------
+
+**Pay attention**: in this page as in others, <kbd>leader-</kbd> is your `g:VM_leader`
+(default `\\`).
+
+----------------------------------------
+
 ### Adding cursors vertically
 
 ![Imgur](https://i.imgur.com/dknsjfb.gif)
 
 You can use keys <kbd>C-Down</kbd> / <kbd>C-Up</kbd> to add cursors vertically,
-then use motions to move cursors. Pressing `tab` will switch to extend mode.
+then use motions to move cursors. Pressing <kbd>Tab</kbd> will switch to extend mode.
 Adding cursors vertically will skip shorter lines.  Note that you can add
 cursors on empty lines when starting at column 1, but the highlight won't be
 showed in this case (it's a vim limitation as far as I know). You can use arrow
@@ -35,11 +42,11 @@ would have typed f\ to reposition cursors on the backslash.
 
 ### Select word or subword under cursor
 
-The basic mapping is `C-n`, it works from normal mode (selecting a whole word)
+The basic mapping is <kbd>C-n</kbd>, it works from normal mode (selecting a whole word)
 or visual mode (selecting a subword, without word boundaries).
 
-To create selections as in other editors, you could enable `Shift-Arrows`
-mappings, or replace `C-n` with `C-d`.
+To create selections as in other editors, you could enable <kbd>Shift-Arrows</kbd>
+mappings, or replace <kbd>C-n</kbd> with <kbd>C-d</kbd>.
 
 ```vim
 let g:VM_maps = {}
@@ -51,39 +58,39 @@ let g:VM_maps["Select h"]           = '<S-Left>'        " start selecting right
 
 ![Imgur](https://i.imgur.com/RUxlgYo.gif)
 
-Here I use S-Right to select part of a word, then C-n to find next occurrences
-of that pattern, C-s to skip them, `Q` to remove a region. You can also use `]`
-and `q`, instead of C-n/C-s.
+Here I use <kbd>S-Right</kbd> to select part of a word, then <kbd>C-n</kbd> to find next occurrences
+of that pattern, <kbd>C-s</kbd> to skip them, <kbd>Q</kbd> to remove a region. You can also use <kbd>]</kbd>
+and <kbd>q</kbd>, instead of <kbd>C-n</kbd>/<kbd>C-s</kbd>.
 
-C-n will select a word with word boundaries, unless pressed on an existing
+<kbd>C-n</kbd> will select a word with word boundaries, unless pressed on an existing
 selection as in the case shown in the picture. Also note that if you move to a
-different word with arrow keys and press C-n again, a new pattern will be
+different word with arrow keys and press <kbd>C-n</kbd> again, a new pattern will be
 added, and all of them will be selected.
 
-C-n can also be used in cursor mode, and it will expand all words under all
+<kbd>C-n</kbd> can also be used in cursor mode, and it will expand all words under all
 cursors (as by using the
 [select operator](https://github.com/mg979/vim-visual-multi/wiki/5.-Operators#select-operator)
 by typing `siw`).
 
 After you selected something, you can press:
 
-* `C-w`: toggles whole word search
-* `C-c`: cycle case setting (case sensitive -> ignorecase -> smartcase)
+* <kbd>leader-w</kbd>: toggles whole word search
+* <kbd>leader-c</kbd>: cycle case setting (case sensitive -> ignorecase -> smartcase)
 
 Starting case setting is your default one.
 
 You can also use these mappings, after VM has started:
 
-|                      |Action                |Equivalent           |
-|----------------------|----------------------|---------------------|
-| <kbd>]</kbd>         | find next            |`C-n`                |
-| <kbd>[</kbd>	       | find previous	      |			    |
-| <kbd>}</kbd>	       | goto next	      |			    |
-| <kbd>{</kbd>	       | goto previous	      |			    |
-| <kbd>q</kbd>	       | skip and go to next  |`C-s` 		    |
-| <kbd>Q</kbd>	       | remove region	      |             	    |
-| <kbd>\<C-f></kbd>    | fast forward	      |			    |
-| <kbd>\<C-b></kbd>    | fast backward	      |			    |
+|                   |Action                |Equivalent      |
+|-------------------|----------------------|----------------|
+| <kbd>]</kbd>      | find next            |<kbd>C-n</kbd>  |
+| <kbd>[</kbd>      | find previous        |                |
+| <kbd>}</kbd>      | goto next            |                |
+| <kbd>{</kbd>      | goto previous        |                |
+| <kbd>q</kbd>      | skip and go to next  |<kbd>C-s</kbd>  |
+| <kbd>Q</kbd>      | remove region        |                |
+| <kbd>C-f</kbd>    | fast forward         |                |
+| <kbd>C-b</kbd>    | fast backward        |                |
 
 ----------------------------------------
 
@@ -91,7 +98,7 @@ You can also use these mappings, after VM has started:
 
 This page explains the difference between the two main modes in VM: cursors (as
 when creating cursors vertically) and selections (as when selecting words with
-C-n).
+<kbd>C-n</kbd>).
 
 ----------------------------------------
 
@@ -100,7 +107,7 @@ C-n).
 ![Imgur](https://i.imgur.com/DN6xP9x.gif)
 
 Here I use `C-n` to select a word, then `8mj` to select all occurrences in the
-8 lines below. VM must be started, `m` is the operator.  It works with
+8 lines below. VM must be started, <kbd>m</kbd> is the operator.  It works with
 motions/text objects, for example `mip`, selects all occurrences inside a
 paragraph, `mas` around a sentence, etc.
 

@@ -29,18 +29,18 @@ different (they have changed since the pictures were made).
 
 #### Mappings
 
-Most commands that you can run at regions start with <kbd>z</kbd>.  Mappings:
+Most commands that you can run at regions start with `g:VM_leader`.  Mappings:
 
 |||
-|-----------------|------------------|
-| <kbd>.</kbd>    |  Run Dot	     |
-| <kbd>zz</kbd>	  |  Run Normal      |
-| <kbd>zv</kbd>   |  Run Visual	     |
-| <kbd>zx</kbd>   |  Run Ex	         |
-| <kbd>z@</kbd>   |  Run Macro	     |
-| <kbd>Z</kbd>	  |  Run Last Normal |
-| <kbd>zV</kbd>   |  Run Last Visual |
-| <kbd>C-z</kbd>  |  Run Last Ex     |
+|-----------------------|-------------------|
+| <kbd>.</kbd>          |  Run Dot	        |
+| <kbd>leader-@</kbd>   |  Run Macro	    |
+| <kbd>leader-z</kbd>   |  Run Normal       |
+| <kbd>leader-v</kbd>   |  Run Visual	    |
+| <kbd>leader-x</kbd>   |  Run Ex	        |
+| <kbd>leader-Z/kbd>    |  Run Last Normal  |
+| <kbd>leader-V</kbd>   |  Run Last Visual  |
+| <kbd>leader-X</kbd>   |  Run Last Ex      |
 
 
 ----------------------------------------
@@ -65,15 +65,15 @@ outside VM, then you can repeat it at cursors with `dot (.)`.
 
 ![Imgur](https://i.imgur.com/F1Mzybd.gif)
 
-Pressing <kbd>zz</kbd> you will be asked for a normal command to run. It can be
+Pressing <kbd>leader-z</kbd> you will be asked for a normal command to run. It can be
 any mapping you have defined, also from plugins. Mappings that include special
 key should be entered with <kbd>C-v</kbd> or <kbd>C-k</kbd> followed by the
-keypress. Pressing <kbd>Z</kbd> will repeat the last entered command.
+keypress. Pressing <kbd>leader-Z</kbd> will repeat the last entered command.
 
 In the example I'm using `cr_` from
 [vim-abolish](https://github.com/tpope/vim-abolish), after having selected a
 pattern with `S-left`, created a visual selection and pressed `ctrl-f` to find
-occurrences inside of it, then press `zz` to run command on current
+occurrences inside of it, then press `leader-z` to run command on current
 regions/cursors. Instead of creating a visual selection + `ctrl-f`, I could
 have pressed `mip` (find operator: 'match in paragraph') to achieve the same
 effect.
@@ -90,19 +90,19 @@ visual command instead (see below).
 
 ![Imgur](https://i.imgur.com/b6xldXH.gif)
 
-Pressing <kbd>zv</kbd> you will be asked for a visual command to run. Press
-<kbd>zV</kbd> to repeat the last entered command.
+Pressing <kbd>leader-v</kbd> you will be asked for a visual command to run. Press
+<kbd>leader-V</kbd> to repeat the last entered command.
 
 Here I'm using `alt-ctrl-down` to create cursors, `}` to navigate to second
-cursor, `Q` to remove it, `e` to select until end of the word, finally `zv` and
+cursor, `Q` to remove it, `e` to select until end of the word, finally `leader-v` and
 the vim-surround visual command to be run.
 
 ----------------------------------------
 
 #### Ex commands
 
-Pressing <kbd>zx</kbd> you will be asked for an ex command to run. Press
-<kbd>C-z</kbd> to repeat the last entered command. *[count]* is accepted.
+Pressing <kbd>leader-x</kbd> you will be asked for an ex command to run. Press
+<kbd>leader-z</kbd> to repeat the last entered command. *[count]* is accepted.
 
 You can define [custom aliases](https://github.com/mg979/vim-visual-multi/wiki/Customization#command-aliases)/
 [custom commands](https://github.com/mg979/vim-visual-multi/wiki/Customization#command-commands) that can be used in this command line.
@@ -111,7 +111,7 @@ You can define [custom aliases](https://github.com/mg979/vim-visual-multi/wiki/C
 
 #### Macros
 
-Press <kbd>z@</kbd> followed by a register, to run that macro. It's advised
+Press <kbd>leader-@</kbd> followed by a register, to run that macro. It's advised
 that you don't run macros that are too complex, that include line changes,
 non-standard keys (such as arrow keys). Double check the results to be sure...
 But that's often the case with macros, in my own experience.
@@ -124,18 +124,18 @@ for functions that you can call before macro/commands execution.
 
 #### Other commands
 
-These commands also use the <kbd>z</kbd> key:
+These commands also use the `g:VM_leader` key:
 
-|               |                     		     |
-|---------------|------------------------------------|
-| <kbd>z-</kbd>  |  Shrink regions by 1               |
-| <kbd>z+</kbd>  |  Enlarge regions by 1              |
-| <kbd>z<</kbd>  |  Align by Char                     |
-| <kbd>z></kbd>  |  Align with Regex                  |
-| <kbd>zn</kbd>  |  Numbers (insert)                  |
-| <kbd>zN</kbd>  |  Numbers (append)                  |
-| <kbd>z0n</kbd> |  Numbers (insert) (start from 0)   |
-| <kbd>z0N</kbd> |  Numbers (append) (start from 0)   |
+|                      |                                    |
+|----------------------|------------------------------------|
+| <kbd>leader--</kbd>  |  Shrink regions by 1               |
+| <kbd>leader-+</kbd>  |  Enlarge regions by 1              |
+| <kbd>leader-<</kbd>  |  Align by Char                     |
+| <kbd>leader-></kbd>  |  Align with Regex                  |
+| <kbd>leader-n</kbd>  |  Numbers (insert)                  |
+| <kbd>leader-N</kbd>  |  Numbers (append)                  |
+| <kbd>leader-0n</kbd> |  Numbers (insert) (start from 0)   |
+| <kbd>leader-0N</kbd> |  Numbers (append) (start from 0)   |
 
 Shrink/enlarge: decrease/increase the width by 1 from both sides.
 Other commands will be discussed later.

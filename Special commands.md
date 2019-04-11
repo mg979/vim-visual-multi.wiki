@@ -23,14 +23,14 @@
 
 You can align regions in three different ways:
 
-* <kbd>\<leader>a</kbd>: current regions will be collapsed, and realigned based on the line with the highest column number
+* <kbd>leader-a</kbd>: current regions will be collapsed, and realigned based on the line with the highest column number
 
-* <kbd>z<</kbd> (Align by characters): similar, but:
+* <kbd>leader-<</kbd> (Align by characters): similar, but:
     - you will be prompted for a specific character to align
     - cursors don't need to sit on that character (but shouldn't be positioned after them)
     - with *[count]*, you can align more characters (or instances of the same character) at once
 
-* <kbd>z></kbd> (Align by regex): as above, but you're prompted for a regex instead, and *[count]* isn't allowed
+* <kbd>leader-></kbd> (Align by regex): as above, but you're prompted for a regex instead, and *[count]* isn't allowed
 
 ----------------------------------------
 
@@ -47,7 +47,7 @@ this number.
 The other two terms are optional, and are the **step** (default 1) and the **separator**
 (default none). Both the starting number and the step can be negative.
 
-Mappings are <kbd>zn</kbd> to add *before* the cursor/region, <kbd>zN</kbd> to append the
+Mappings are <kbd>leader-n</kbd> to add *before* the cursor/region, <kbd>leader-N</kbd> to append the
 numbers. The separator is placed *before* the number when appending, *after* the number in
 the opposite case.
 
@@ -55,7 +55,7 @@ the opposite case.
 
 ### Text transposition
 
-Mapping <kbd>\<leader>t</kbd> is used for text transposition, of which there
+Mapping <kbd>leader-t</kbd> is used for text transposition, of which there
 are two kinds:
 
 * *synched*: it requires an equal number of selections (min 2) in each line
@@ -86,7 +86,7 @@ let g:VM_maps["Move Left"]  = '<M-S-Left>'
 
 ![Imgur](https://i.imgur.com/W6EP0dy.gif)
 
-Mapping <kbd>\<leader>c</kbd> calls a menu for case conversion. If called when
+Mapping <kbd>leader-c</kbd> calls a menu for case conversion. If called when
 in cursor mode, it will be run on `inner words`, and some methods won't work
 (eg. space -> snake). It uses functions from `vim-abolish` (it's not necessary
 to have it installed, though).
@@ -107,7 +107,7 @@ the selected regions.
 
 ### Remove pattern from regions
 
-Mapping is <kbd>\<leader>s</kbd>, and it works in extend mode. You'll be asked
+Mapping is <kbd>leader-s</kbd>, and it works in extend mode. You'll be asked
 for a pattern to remove from each region. You can also split regions with a
 regex pattern in this way.
 
@@ -115,7 +115,7 @@ regex pattern in this way.
 
 ### Transform regions with expression
 
-Mapping is <kbd>\<leader>e</kbd>, and it works in extend mode.
+Mapping is <kbd>leader-e</kbd>, and it works in extend mode.
 
 You can enter a vim expression, that will be run on each region. Regions text
 will be replaced with the result of the expression. You can use some
@@ -144,11 +144,11 @@ For example:
 
 ### Filter regions
 
-These commands can be accessed from the `Tools Menu` (`leader-``).
+These commands can be accessed from the `Tools Menu` (<kbd>leader-\`</kbd>).
 
 #### Filter regions by pattern or expression
 
-By pressing `C-x`, you can cycle filtering by:
+By pressing <kbd>C-x</kbd>, you can cycle filtering by:
 
 * pattern: only accept regions that match the pattern
 * !pattern: remove regions that match the pattern
@@ -156,15 +156,13 @@ By pressing `C-x`, you can cycle filtering by:
 
 #### Filter lines with regions to a new buffer
 
-This command will open a new buffer and paste all lines that contain regions. You can
-edit the buffer and press `leader-w` to save back the changes to the original buffer.
-Be careful!
+This command will open a new buffer and paste all lines that contain regions.
 
 ----------------------------------------
 
 ### Remove every n regions
 
-Mapping is <kbd>\<leader>R</kbd>, for both cursor/extend modes. It lets you
+Mapping is <kbd>leader-R</kbd>, for both cursor/extend modes. It lets you
 remove every *n* regions from the currently selected ones. It works with
 *count*, and a minimum of 2. That is, without *count* it will remove every
 other region, with *count* 3 it will remove every third region, etc.

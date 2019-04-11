@@ -21,7 +21,7 @@ for t in regions_text
     call add(new_text, function(t))
 endfor
 
-" paste the new contents
+" fill VM register and paste the new contents
 call VM.Edit.fill_register('"', new_text, 0)
 normal p
 ```
@@ -42,7 +42,7 @@ fun! VM_mass_transpose()
   if !g:Vm.is_active | return | endif
 
   let VM = b:VM_Selection
-  if len(Vm.Regions) == 1 || !g:Vm.extend_mode
+  if len(VM.Regions) == 1 || !g:Vm.extend_mode
     echo "Not possible"
     return
   endif
@@ -50,12 +50,7 @@ fun! VM_mass_transpose()
   let txt = VM.Global.regions_text()
 
   " create a list of the unique regions contents
-  let unique = []
-  for t in txt
-    if index(unique, t) < 0
-      call add(unique, t)
-    endif
-  endfor
+  let unique = uniq(copy(txt))
 
   if len(unique) == 1
     echo "Regions have the same content"
@@ -110,7 +105,7 @@ Mostly functions that affect all regions at once.
 |select_region(index)|select region at index|
 |select_region_at_pos(pos)|.. or at position/offset|
 |is_region_at_pos(pos)|check if a region exists at position/offset|
-|regions_text()|return a list with regions contents|
+|regions_text()|a list with regions contents|
 |lines_with_regions(reverse)|a dict: {lnum: [regions], ...}|
 |one_region_per_line()|remove all regions after the first one for each line|
 |split_lines()|force one region per line|

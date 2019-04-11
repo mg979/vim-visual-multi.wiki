@@ -40,11 +40,6 @@ for mappings.
 **Important**: The master branch could be behind the [test branch](https://github.com/mg979/vim-visual-multi/tree/test).  
 **Currently recommended branch**: *master*
 
-Mappings have been reworked rather recently. This wiki reflects these changes.
-
-Many mappings in this wiki aren't up to date, but you can press <kbd>F1</kbd> after VM has
-started, to see what your current mappings are. This should make it easier use the plugin.
-
 To install VM with `vim-plug` using the test branch, add to your vimrc in the plugs
 section:
 
@@ -58,7 +53,8 @@ There's also a configuration tool. To start it:
 :VMConfig
 ```
 
-Nor the master or the test branch are bug free. 
+Nor the master or the test branch are bug free. There is also a `devel` branch but you
+shouldn't use it, unless otherwise advised.
 
 ----------------------------------------
 
@@ -71,7 +67,11 @@ Some usage examples.
 #### Mappings
 
 There are a lot of new defined mappings: most of them are \<buffer\> mappings, that are
-unmapped when you exit VM mode.
+unmapped when you exit VM mode. Mappings in this wiki aren't up always to date,
+especially in animated gifs.
+
+**Pay attention**: VM uses its own leader (`g:VM_leader`), and in most pages,
+<kbd>leader-</kbd> is your `g:VM_leader` (default `\\`).
 
 More about mappings [here](https://github.com/mg979/vim-visual-multi/wiki/Mappings)
 

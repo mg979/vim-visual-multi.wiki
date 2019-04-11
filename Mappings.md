@@ -1,8 +1,8 @@
 
 <!-- vim-markdown-toc GFM -->
 
-* [Help inside VM](#help-inside-vm)
 * [VM Leader](#vm-leader)
+* [Help inside VM](#help-inside-vm)
 * [Permanent mappings](#permanent-mappings)
 * [Mouse mappings](#mouse-mappings)
 * [Buffer mappings](#buffer-mappings)
@@ -12,16 +12,10 @@
 <!-- vim-markdown-toc -->
 
 
-## Help inside VM
-
-*Important*: some mappings you can read in this wiki (especially in pages other
+**Important**: some mappings you can read in this wiki (especially in pages other
 than this one) may be outdated. This is even more true for pictures, so don't
 trust pictures for mappings.
 
-You can press <kbd>F1</kbd> after VM has started, this will show you tables
-with all your currently active keybindings (also your custom ones).
-
-----------------------------------------
 
 ## VM Leader
 
@@ -30,7 +24,7 @@ started, and removed on exit. VM won't replace buffer mappings that have already
 defined, but it will warn you if it can't map a key because of this.
 
 To minimize chances for conflicts, a leader that is specific to VM is defined. The
-default is `\\` (two backslashes), but you can change it by setting:
+default is <kbd>\\</kbd> (two backslashes), but you can change it by setting:
 
 	let g:VM_leader = {your VM leader}
 
@@ -39,6 +33,13 @@ All mappings that you see in this wiki that use `leader-` will use this leader i
 Note that you won't be able to use `,` as `VM_leader`, unless you remap the `,` VM key,
 because otherwise the `,` will take precedence over other mappings that use `,` as
 leader.
+
+----------------------------------------
+
+## Help inside VM
+
+You can press <kbd>leader-F1</kbd> after VM has started, this will show you tables
+with all your currently active keybindings (also your custom ones).
 
 ----------------------------------------
 

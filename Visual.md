@@ -4,11 +4,13 @@
 You can create regions from visual selections, and subtract visual selections from current
 regions (clearing them).
 
-|                   |                         |
-|-------------------|-------------------------|
-| <kbd>C-a</kbd>	| add visual selection    |
-| <kbd>C-s</kbd>	| remove visual selection |
-| <kbd>C-c</kbd>	| create cursors column   |
+As usual, <kbd>leader-</kbd> is your `g:VM_leader` (default `\\`).
+
+|                       |                         |
+|-----------------------|-------------------------|
+| <kbd>leader-a</kbd>	| add visual selection    |
+| <kbd>leader-s</kbd>	| remove visual selection |
+| <kbd>leader-c</kbd>	| create cursors column   |
 
 When adding regions, depending on the type of visual selection, different types
 of regions are created:
@@ -25,7 +27,7 @@ of regions are created:
 
 ### Create cursors
 
-You can create a cursor column from a visual selection, with <kbd>C-c</kbd>
+You can create a cursor column from a visual selection, with <kbd>leader-c</kbd>
 
 If visual mode is `v`, starting column will be conserved. If it's `V`, cursors will be
 created at column 1.
@@ -36,10 +38,10 @@ created at column 1.
 
 ### Find operator, find by regex
 
-You can press <kbd>C-f</kbd> to find the current patterns/last search in the
+You can press <kbd>leader-f</kbd> to find the current patterns/last search in the
 visual selection.
 
-With <kbd>g/</kbd>, you can start a regex search that will select all matches
+With <kbd>leader-/</kbd>, you can start a regex search that will select all matches
 inside the visual selection.
 
 In both cases, if using `visual-block`, only the matches inside the block will

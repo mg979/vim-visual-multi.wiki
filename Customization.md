@@ -20,6 +20,8 @@ one. Your normal setting will be restored when VM exits.
 Possible values are `smart`, `ignore`, `sensitive`. By default, VM uses your
 current setting.
 
+You can cycle case setting after VM has started (<kbd>leader-c</kbd>).
+
 ----------------------------------------
 
 ### Region reselection

@@ -9,8 +9,8 @@ character) to the search patterns. This won't happen in cursor mode, and
 pressing <kbd>[</kbd> or <kbd>]</kbd> in this case will let you cycle through
 cursors (you can then press <kbd>q</kbd> or <kbd>Q</kbd> to remove them).
 
-Pressing <kbd>\<leader>s</kbd> will call a menu, with commands that let you
-manipulate patterns. You can also use <kbd>\<leader>r</kbd> for *Rewrite Last
+Pressing <kbd>leader-S</kbd> will call a menu, with commands that let you
+manipulate patterns. You can also use <kbd>leader-r</kbd> for *Rewrite Last
 Search*.
 
 ![Imgur](https://i.imgur.com/qfibFPz.png)
