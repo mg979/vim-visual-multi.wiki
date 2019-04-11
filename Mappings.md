@@ -24,7 +24,7 @@ started, and removed on exit. VM won't replace buffer mappings that have already
 defined, but it will warn you if it can't map a key because of this.
 
 To minimize chances for conflicts, a leader that is specific to VM is defined. The
-default is <kbd>\\</kbd> (two backslashes), but you can change it by setting:
+default is <kbd>\\\\</kbd> (two backslashes), but you can change it by setting:
 
 	let g:VM_leader = {your VM leader}
 
