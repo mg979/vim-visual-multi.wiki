@@ -9,8 +9,7 @@
 * [Remove pattern from regions](#remove-pattern-from-regions)
 * [Transform regions with expression](#transform-regions-with-expression)
 * [Filter regions](#filter-regions)
-    * [Filter regions by pattern or expression](#filter-regions-by-pattern-or-expression)
-    * [Filter lines with regions to a new buffer](#filter-lines-with-regions-to-a-new-buffer)
+* [Filter lines with regions to a new buffer](#filter-lines-with-regions-to-a-new-buffer)
 * [Remove every n regions](#remove-every-n-regions)
 
 <!-- vim-markdown-toc -->
@@ -86,7 +85,7 @@ let g:VM_maps["Move Left"]  = '<M-S-Left>'
 
 ![Imgur](https://i.imgur.com/W6EP0dy.gif)
 
-Mapping <kbd>leader-c</kbd> calls a menu for case conversion. If called when
+Mapping <kbd>leader-C</kbd> calls a menu for case conversion. If called when
 in cursor mode, it will be run on `inner words`, and some methods won't work
 (eg. space -> snake). It uses functions from `vim-abolish` (it's not necessary
 to have it installed, though).
@@ -144,9 +143,7 @@ For example:
 
 ### Filter regions
 
-These commands can be accessed from the `Tools Menu` (<kbd>leader-\`</kbd>).
-
-#### Filter regions by pattern or expression
+Mapping is <kbd>leader-f</kbd>.
 
 By pressing <kbd>C-x</kbd>, you can cycle filtering by:
 
@@ -154,8 +151,11 @@ By pressing <kbd>C-x</kbd>, you can cycle filtering by:
 * !pattern: remove regions that match the pattern
 * expression: expression matching is the same as described in the section above
 
-#### Filter lines with regions to a new buffer
+----------------------------------------
 
+### Filter lines with regions to a new buffer
+
+It can be accessed from the `Tools Menu` (<kbd>leader-\`</kbd>).
 This command will open a new buffer and paste all lines that contain regions.
 
 ----------------------------------------
