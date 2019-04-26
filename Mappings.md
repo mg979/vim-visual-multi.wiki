@@ -22,7 +22,7 @@ trust pictures for mappings.
 
 Since there are many mappings, most of them are applied as `<buffer>` mappings when VM is
 started, and removed on exit. VM won't replace buffer mappings that have already been
-defined, but it will warn you if it can't map a key because of this.
+defined, but it will warn you if it can't map a key because of this. 
 
 To minimize chances for conflicts, a leader that is specific to VM is defined. The
 default is <kbd>\\\\</kbd> (two backslashes), but you can change it by setting:
@@ -31,9 +31,10 @@ default is <kbd>\\\\</kbd> (two backslashes), but you can change it by setting:
 
 All mappings that you see in this wiki that use `leader-` will use this leader instead.
 
-Note that you won't be able to use `,` as `VM_leader`, unless you remap the `,` VM key,
-because otherwise the `,` will take precedence over other mappings that use `,` as
-leader.
+VM insert mode *buffer* mappings don't use any leader, and will automatically overwrite
+existing mappings: in this case you'll be warned if some mapping has been replaced. 
+This is so, because wrong insert mode mappings can break your text, rather than leaving
+you without some functionalities.
 
 ----------------------------------------
 
@@ -202,7 +203,15 @@ let g:VM_maps["Select Cursor Up"]   = '<M-C-Up>'        " start selecting up
 
 If you instead want to disable a specific mapping, set it to an empty string:
 
-    let g:VM_maps['Find Under']         = ''            " disable find under
+    let g:VM_maps['Find Under'] = ''                    " disable find under
+
+Note that if you use `,` as `VM_leader`, you should remap the `,` VM key, because
+otherwise you'll have a delay when using `,`. For example:
+
+```vim
+let g:VM_leader = ','
+let g:VM_maps['Motion ,'] = ',,'
+```
 
 ----------------------------------------
 
