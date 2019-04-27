@@ -23,6 +23,8 @@ down, exit insert mode and use <kbd>j</kbd>/<kbd>k</kbd>.
 |----------------------|----------------------------|
 | <kbd>Left</kbd>      |  one char left             |
 | <kbd>Right</kbd>     |  one char right            |
+| <kbd>Up</kbd>        |  one line up               |
+| <kbd>Down</kbd>      |  one line down             |
 | <kbd>C-Right</kbd>   |  same as normal `w`        |
 | <kbd>C-Left</kbd>    |  same as normal `b`        |
 | <kbd>C-S-Right</kbd> |  same as normal `W`        |
