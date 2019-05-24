@@ -14,5 +14,6 @@ If marked with an asterisk [*], it means that you can find them in the test bran
 * 31/08/2018 - [lightline integration](https://github.com/mg979/vim-visual-multi/wiki/3.-Infoline#integration-with-lightlinevim)  
 * 06/09/2018 - [match highlight options](https://github.com/mg979/vim-visual-multi/wiki/Highlight-colors#matches-highlight)
 * 28/09/2018 - [remove every n regions](https://github.com/mg979/vim-visual-multi/wiki/Special-commands#remove-every-n-regions)  
-* 10/04/2019 - [safer mapping system](https://github.com/mg979/vim-visual-multi/wiki/Mappings#vm-leader)
-* 11/04/2019 - [undo/redo](https://github.com/mg979/vim-visual-multi/wiki/Quick-start#undoredo)
+* 10/04/2019 - [safer mapping system](https://github.com/mg979/vim-visual-multi/wiki/Mappings#vm-leader)  
+* 11/04/2019 - [undo/redo](https://github.com/mg979/vim-visual-multi/wiki/Quick-start#undoredo)  
+* 24/05/2019 - [smart case change](https://github.com/mg979/vim-visual-multi/wiki/5.-Operators#smart-case-change) [*]
