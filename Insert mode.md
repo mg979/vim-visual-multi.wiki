@@ -5,19 +5,13 @@
 
 <!-- vim-markdown-toc -->
 
-You can use <kbd>C-r</kbd>, but it won't use VM special registries right now, while
+You can use <kbd>C-r</kbd>, but it will use regular vim registers, while
 <kbd>C-v</kbd> will use the VM yanked content, if present.
 
-Autocomplete should work without problems. Snippets are a different matter, and they
-don't seem to work (tried with Ultisnips).
+Autocomplete and abbreviations should work without problems, snippets will not.
 
-Please consider that the plugin is not perfect (especially empty lines can occasionally
-cause some trouble).
 
 ### Arrow keys
-
-_*Arrow keys*_ can be used to move, but only in the same line. If you need to move up or
-down, exit insert mode and use <kbd>j</kbd>/<kbd>k</kbd>.
 
 |                      |                            |
 |----------------------|----------------------------|
@@ -42,12 +36,28 @@ In insert mode you can use the following special keys:
 
 |                      |                            |
 |----------------------|----------------------------|
-| <kbd>BS</kbd>        |  backspace                 |
 | <kbd>C-d</kbd>       |  same as <kbd>Del</kbd>    |
 | <kbd>C-a</kbd>       |  go to indent level (`^`)  |
 | <kbd>C-e</kbd>       |  go to end of line (`$`)   |
 | <kbd>C-w</kbd>       |  works for all cursors     |
 | <kbd>C-v</kbd>       |  paste VM registry content |
+
+Of special note:
+
+* `Tab` will insert a literal tab character if `noexpandtab` is set, but won't
+    convert previous space characters in the same line, as vim does.
+
+* `C-v` will paste the unnamed VM register, if not empty: this means that you
+    can yank a set of regions, then paste them in insert mode with `C-v`.
+
+* `C-q` is not remapped so you can use it to insert special characters
+
+* `C-r` will paste regurlar vim registers, not VM registers.
+
+* `C-w` will stop (by default) at the beginning of the same line. To allow it
+    to keep deleting in previous lines, set:
+
+        let g:VM_icw_keeps_line = 0
 
 ----------------------------------------
 
