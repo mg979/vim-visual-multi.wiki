@@ -53,6 +53,7 @@ __*Permanent mappings*__ are the ones that are always active. By default the fol
 |-------------------------------------------|----------------------------------------------------------------------------|
 | <kbd>C-n</kbd>                            | adds a word under cursor, keep pressing to find next occurrence            |
 | <kbd>C-Down</kbd> / <kbd>C-Up</kbd>       | start adding cursors downwards/upwards, skipping empty lines               |
+| <kbd>S-Right</kbd> / <kbd>S-Left</kbd>    | start selecting right or left                                              |
 | <kbd>leader-A</kbd>                       | select all words in the file                                               |
 | <kbd>leader-/</kbd>                       | start regex search                                                         |
 | <kbd>leader-\\</kbd>                      | add cursor at position                                                     |
@@ -195,8 +196,6 @@ Many mappings are not enabled by default, but you could add them to your vimrc. 
 let g:VM_maps = {}
 let g:VM_maps['Find Under']         = '<C-d>'           " replace C-n
 let g:VM_maps['Find Subword Under'] = '<C-d>'           " replace visual C-n
-let g:VM_maps["Select l"]           = '<S-Right>'       " start selecting left
-let g:VM_maps["Select h"]           = '<S-Left>'        " start selecting right
 let g:VM_maps["Select Cursor Down"] = '<M-C-Down>'      " start selecting down
 let g:VM_maps["Select Cursor Up"]   = '<M-C-Up>'        " start selecting up
 ```
@@ -255,8 +254,6 @@ You can disable them by setting:
 These permanent mappings are not enabled by default. The mapping provided is an example:
 
 ```vim
-let g:VM_maps["Select l"]                    = '<S-Right>'
-let g:VM_maps["Select h"]                    = '<S-Left>'
 let g:VM_maps["Select Cursor Down"]          = '<M-C-Down>'
 let g:VM_maps["Select Cursor Up"]            = '<M-C-Up>'
 
