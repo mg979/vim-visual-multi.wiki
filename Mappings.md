@@ -2,7 +2,6 @@
 <!-- vim-markdown-toc GFM -->
 
 * [VM Leader](#vm-leader)
-* [Help inside VM](#help-inside-vm)
 * [Permanent mappings](#permanent-mappings)
 * [Mouse mappings](#mouse-mappings)
 * [Buffer mappings](#buffer-mappings)
@@ -35,13 +34,6 @@ VM insert mode *buffer* mappings don't use any leader, and will automatically ov
 existing mappings: in this case you'll be warned if some mapping has been replaced. 
 This is so, because wrong insert mode mappings can break your text, rather than leaving
 you without some functionalities.
-
-----------------------------------------
-
-## Help inside VM
-
-You can press <kbd>leader-F1</kbd> after VM has started, this will show you tables
-with all your currently active keybindings (also your custom ones).
 
 ----------------------------------------
 
@@ -204,13 +196,17 @@ If you instead want to disable a specific mapping, set it to an empty string:
 
     let g:VM_maps['Find Under'] = ''                    " disable find under
 
+If you want to duplicate some mappings, instead of replacing them, you can use
+the `g:VM_custom_remaps` option:
+
+      " use <c-p> to find backwards, <c-s> to skip a match
+      let g:VM_custom_remaps = {'<c-p>': '[', '<c-s>': 'q'}
+
 Note that if you use `,` as `VM_leader`, you should remap the `,` VM key, because
 otherwise you'll have a delay when using `,`. For example:
 
-```vim
-let g:VM_leader = ','
-let g:VM_maps['Motion ,'] = ',,'
-```
+    let g:VM_leader = ','
+    let g:VM_maps['Motion ,'] = ',,'
 
 ----------------------------------------
 
@@ -277,8 +273,7 @@ let g:VM_maps["Goto Next"]                   = '}'
 let g:VM_maps["Goto Prev"]                   = '{'
 let g:VM_maps["Seek Next"]                   = '<C-f>'
 let g:VM_maps["Seek Prev"]                   = '<C-b>'
-let g:VM_maps["Skip Region"]                 = '<C-s>'
-let g:VM_maps["Alt Skip"]                    = 'q'
+let g:VM_maps["Skip Region"]                 = 'q'
 let g:VM_maps["Remove Region"]               = 'Q'
 let g:VM_maps["Invert Direction"]            = 'o'
 let g:VM_maps["Find Operator"]               = "m"
@@ -359,8 +354,6 @@ These buffer mappings are not enabled by default. The mapping provided is an exa
 let g:VM_maps["Undo"]                        = 'u'              "undo last and reselect
 let g:VM_maps["Redo"]                        = '<C-r>'          "redo last and reselect
 let g:VM_maps["Erase Regions"]               = '\\gr'
-let g:VM_maps["Alt Prev"]                    = '<F2>' 	        "same as Goto Next
-let g:VM_maps["Alt Next"]                    = '<F3>' 	        "same as Goto Prev
 let g:VM_maps["Move Right"]                  = '<M-S-Right>'
 let g:VM_maps["Move Left"]                   = '<M-S-Left>'
 
