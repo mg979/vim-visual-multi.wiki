@@ -53,7 +53,12 @@ To have a fancier highlight system, set:
 Where 'value' is either:
 * `underline`
 * `red`
-* a full highlight command (`hi ctermfg=x guifg=x` etc., read `help :hi`)
+* a full highlight command (read `help :hi`), e.g.:
+    ```
+    let g:VM_highlight_matches = 'hi Search ctermfg=228 cterm=underline'
+    let g:VM_highlight_matches = 'hi! link Search PmenuSel'
+    ```
+* an empty string if you want the normal `Search` highlight
 
 Default is `underline`
 
