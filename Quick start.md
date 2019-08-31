@@ -2,6 +2,7 @@
 
 * [Adding cursors vertically](#adding-cursors-vertically)
 * [Select word or subword under cursor](#select-word-or-subword-under-cursor)
+* [Statusline](#statusline)
 * [Cursor mode vs Extend mode](#cursor-mode-vs-extend-mode)
 * [Find operator](#find-operator)
 * [Undo/Redo](#undoredo)
@@ -46,32 +47,32 @@ would have typed f\ to reposition cursors on the backslash.
 The basic mapping is <kbd>C-n</kbd>, it works from normal mode (selecting a whole word)
 or visual mode (selecting a subword, without word boundaries).
 
-To create selections as in other editors, you could enable <kbd>Shift-Arrows</kbd>
-mappings, or replace <kbd>C-n</kbd> with <kbd>C-d</kbd>.
+With <kbd>Shift-Arrows</kbd> you can start selecting left or right, without
+adding a pattern, then use <kbd>]</kbd> or <kbd>C-n</kbd> to find next.
+
+You cam replace <kbd>C-n</kbd> with <kbd>C-d</kbd>, if you feel more
+confortable wtih it.
 
 ```vim
 let g:VM_maps = {}
 let g:VM_maps['Find Under']         = '<C-d>'           " replace C-n
 let g:VM_maps['Find Subword Under'] = '<C-d>'           " replace visual C-n
-let g:VM_maps["Select l"]           = '<S-Right>'       " start selecting left
-let g:VM_maps["Select h"]           = '<S-Left>'        " start selecting right
 ```
 
 ![Imgur](https://i.imgur.com/RUxlgYo.gif)
 
-Here I use <kbd>S-Right</kbd> to select part of a word, then <kbd>C-n</kbd> to find next occurrences
-of that pattern, <kbd>C-s</kbd> to skip them, <kbd>Q</kbd> to remove a region. You can also use <kbd>]</kbd>
-and <kbd>q</kbd>, instead of <kbd>C-n</kbd>/<kbd>C-s</kbd>.
+Here I use <kbd>S-Right</kbd> to select part of a word, then <kbd>C-n</kbd> to
+find next occurrences of that pattern, <kbd>C-s</kbd> to skip them,
+<kbd>Q</kbd> to remove a region. You can also use <kbd>]</kbd> and
+<kbd>q</kbd>, instead of <kbd>C-n</kbd>/<kbd>C-s</kbd>.
 
-<kbd>C-n</kbd> will select a word with word boundaries, unless pressed on an existing
-selection as in the case shown in the picture. Also note that if you move to a
-different word with arrow keys and press <kbd>C-n</kbd> again, a new pattern will be
-added, and all of them will be selected.
+<kbd>C-n</kbd> will select a word with word boundaries, unless pressed on an
+existing selection as in the case shown in the picture. Also note that if you
+move to a different word with arrow keys and press <kbd>C-n</kbd> again, a new
+pattern will be added, and all of them will be selected.
 
-<kbd>C-n</kbd> can also be used in cursor mode, and it will expand all words under all
-cursors (as by using the
-[select operator](https://github.com/mg979/vim-visual-multi/wiki/5.-Operators#select-operator)
-by typing `siw`).
+<kbd>C-n</kbd> can also be used in cursor mode, and it will expand all words
+under all cursors (as by using the [select operator](https://github.com/mg979/vim-visual-multi/wiki/5.-Operators#select-operator) by typing `siw`).
 
 After you selected something, you can press:
 
@@ -92,6 +93,20 @@ You can also use these mappings, after VM has started:
 | <kbd>Q</kbd>      | remove region        |                |
 | <kbd>C-f</kbd>    | fast forward         |                |
 | <kbd>C-b</kbd>    | fast backward        |                |
+
+----------------------------------------
+
+### Statusline
+
+The statusline shows the number of regions/selections, and the current index.
+On the right corner, you see 4 letters with the following meaning:
+
+* M+ / m- : mappings
+* V+ / v- : multiline
+* B+ / b- : block mode
+* S+ / s- : single region mode
+
+In between you can read the current patterns.
 
 ----------------------------------------
 
@@ -116,9 +131,9 @@ paragraph, `mas` around a sentence, etc.
 
 ### Undo/Redo
 
-This feature is not yet enabled by default: with it you can undo/redo changes made in VM,
-and the regions will be restored as well. You have to map the commands to make it work.
-See [Mappings](https://github.com/mg979/vim-visual-multi/wiki/Mappings#undo-and-redo).
+This feature is not yet enabled by default: with it you can undo/redo changes
+made in VM, and the regions will be restored as well. You have to map the
+commands to make it work. See [Mappings](https://github.com/mg979/vim-visual-multi/wiki/Mappings#undo-and-redo).
 
 ![Imgur](https://i.imgur.com/ZBWrTn4.gif)
 

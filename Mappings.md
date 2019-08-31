@@ -19,21 +19,24 @@ trust pictures for mappings.
 
 ## VM Leader
 
-Since there are many mappings, most of them are applied as `<buffer>` mappings when VM is
-started, and removed on exit. VM won't replace buffer mappings that have already been
-defined, but it will warn you if it can't map a key because of this. 
+Since there are many mappings, most of them are applied as `<buffer>` mappings
+when VM is started, and removed on exit. VM won't replace buffer mappings that
+have already been defined, but it will warn you if it can't map a key because
+of this. 
 
-To minimize chances for conflicts, a leader that is specific to VM is defined. The
-default is <kbd>\\\\</kbd> (two backslashes), but you can change it by setting:
+To minimize chances for conflicts, a leader that is specific to VM is defined.
+The default is <kbd>\\\\</kbd> (two backslashes), but you can change it by
+setting:
 
 	let g:VM_leader = {your VM leader}
 
-All mappings that you see in this wiki that use `leader-` will use this leader instead.
+All mappings that you see in this wiki that use `leader-` will use this leader
+instead.
 
-VM insert mode *buffer* mappings don't use any leader, and will automatically overwrite
-existing mappings: in this case you'll be warned if some mapping has been replaced. 
-This is so, because wrong insert mode mappings can break your text, rather than leaving
-you without some functionalities.
+VM insert mode *buffer* mappings don't use any leader, and will automatically
+overwrite existing mappings: in this case you'll be warned if some mapping has
+been replaced. This is so, because wrong insert mode mappings can break your
+text, rather than leaving you without some functionalities.
 
 ----------------------------------------
 
@@ -148,7 +151,6 @@ Commands that use `leader`:
 | <kbd>leader-C</kbd>      | Case conversion menu               |
 | <kbd>leader-S</kbd>      | Search menu                        |
 | <kbd>leader-M</kbd>      | Toggle Multiline                   |
-| <kbd>leader-F1</kbd>     | Help                               |
 | <kbd>leader-Space</kbd>  | toggle VM mappings                 |
 | <kbd>leader-Enter</kbd>  | toggle 'Only' mode                 |
 
@@ -178,11 +180,13 @@ More commands that use `leader`:
 
 You can customize a lot of the default mappings.
 
-If you want to add/change a mapping in your vimrc, first initialize the dictionary:
+If you want to add/change a mapping in your vimrc, first initialize the
+dictionary:
 
 	let g:VM_maps = {}
 
-Many mappings are not enabled by default, but you could add them to your vimrc. For example:
+Many mappings are not enabled by default, but you could add them to your vimrc.
+For example:
 
 ```vim
 let g:VM_maps = {}
@@ -212,9 +216,9 @@ otherwise you'll have a delay when using `,`. For example:
 
 ## Undo and Redo
 
-This feature is not yet enabled by default: with it you can undo/redo changes made in VM,
-and the regions will be restored as well. You have to map the commands to make it work.
-
+This feature is not yet enabled by default: with it you can undo/redo changes
+made in VM, and the regions will be restored as well. You have to map the
+commands to make it work.
 ```
 let g:VM_maps["Undo"] = 'u'
 let g:VM_maps["Redo"] = '<C-r>'
@@ -224,8 +228,8 @@ let g:VM_maps["Redo"] = '<C-r>'
 
 ## Full mappings list
 
-Mappings with `\\` are meant prefixed by the `VM_leader`. These permanent mappings are
-enabled by default:
+Mappings with `\\` are meant prefixed by the `VM_leader`. These permanent
+mappings are enabled by default:
 
 ```vim
 let g:VM_maps['Find Under']                  = '<C-n>'
@@ -247,7 +251,8 @@ You can disable them by setting:
 
     let g:VM_default_mappings = 0
 
-These permanent mappings are not enabled by default. The mapping provided is an example:
+These permanent mappings are not enabled by default. The mapping provided is an
+example:
 
 ```vim
 let g:VM_maps["Select Cursor Down"]          = '<M-C-Down>'
@@ -278,6 +283,7 @@ let g:VM_maps["Remove Region"]               = 'Q'
 let g:VM_maps["Invert Direction"]            = 'o'
 let g:VM_maps["Find Operator"]               = "m"
 let g:VM_maps["Surround"]                    = 'S'
+let g:VM_maps["Replace Pattern"]             = 'R'
 
 let g:VM_maps["Tools Menu"]                  = '\\`'
 let g:VM_maps["Show Registers"]              = '\\"'
@@ -290,6 +296,7 @@ let g:VM_maps["Rewrite Last Search"]         = '\\r'
 let g:VM_maps["Merge Regions"]               = '\\m'
 let g:VM_maps["Split Regions"]               = '\\s'
 let g:VM_maps["Remove Last Region"]          = '\\q'
+let g:VM_maps["Visual Subtract"]             = '\\s'
 let g:VM_maps["Case Conversion Menu"]        = '\\C'
 let g:VM_maps["Search Menu"]                 = '\\S'
 
@@ -310,97 +317,6 @@ let g:VM_maps["Shrink"]                      = "\\-"
 let g:VM_maps["Enlarge"]                     = "\\+"
 
 let g:VM_maps["Toggle Block"]                = '\\<BS>'
-let g:VM_maps["Toggle Only This Region"]     = '\\<CR>'
-let g:VM_maps["Show Help"]                   = '\\<F1>'
+let g:VM_maps["Toggle Single Region"]        = '\\<CR>'
 let g:VM_maps["Toggle Multiline"]            = '\\M'
-let g:VM_maps["Visual Subtract"]             = '\\s'
-
-```
-
-Other mappings:
-
-```vim
-let g:VM_maps["D"]                           = 'D'
-let g:VM_maps["Y"]                           = 'Y'
-let g:VM_maps["x"]                           = 'x'
-let g:VM_maps["X"]                           = 'X'
-let g:VM_maps["J"]                           = 'J'
-let g:VM_maps["~"]                           = '~'
-let g:VM_maps["Del"]                         = '<del>'
-let g:VM_maps["Dot"]                         = '.'
-let g:VM_maps["Increase"]                    = '<C-a>'
-let g:VM_maps["Decrease"]                    = '<C-x>'
-let g:VM_maps["a"]                           = 'a'
-let g:VM_maps["A"]                           = 'A'
-let g:VM_maps["i"]                           = 'i'
-let g:VM_maps["I"]                           = 'I'
-let g:VM_maps["o"]                           = '\\o'
-let g:VM_maps["O"]                           = '\\O'
-let g:VM_maps["c"]                           = 'c'
-let g:VM_maps["C"]                           = 'C'
-let g:VM_maps["Yank"]                        = 'y'
-let g:VM_maps["Delete"]                      = 'd'
-let g:VM_maps["Replace"]                     = 'r'
-let g:VM_maps["Replace Pattern"]             = 'R'
-let g:VM_maps["p Paste Regions"]             = 'p'
-let g:VM_maps["P Paste Regions"]             = 'P'
-let g:VM_maps["p Paste Vimreg"]              = '\\p'
-let g:VM_maps["P Paste Vimreg"]              = '\\P'
-```
-
-These buffer mappings are not enabled by default. The mapping provided is an example:
-
-```vim
-let g:VM_maps["Undo"]                        = 'u'              "undo last and reselect
-let g:VM_maps["Redo"]                        = '<C-r>'          "redo last and reselect
-let g:VM_maps["Erase Regions"]               = '\\gr'
-let g:VM_maps["Move Right"]                  = '<M-S-Right>'
-let g:VM_maps["Move Left"]                   = '<M-S-Left>'
-
-let g:VM_maps["Select Cursor Down"]          = '<M-C-Down>'
-let g:VM_maps["Select Cursor Up"]            = '<M-C-Up>'
-let g:VM_maps["Select Line Down"]            = '<C-S-Down>'
-let g:VM_maps["Select Line Up"]              = '<C-S-Up>'
-let g:VM_maps["Select j"]                    = '<S-Down>'
-let g:VM_maps["Select k"]                    = '<S-Up>'
-let g:VM_maps["Select l"]                    = '<S-Right>'
-let g:VM_maps["Select h"]                    = '<S-Left>'
-let g:VM_maps["Select e"]                    = '<C-Right>'
-let g:VM_maps["Select ge"]                   = '<C-Left>'
-let g:VM_maps["Select w"]                    = '<C-S-Right>'
-let g:VM_maps["Select b"]                    = '<C-S-Left>'
-let g:VM_maps["Select E"]                    = '<M-C-Right>'
-let g:VM_maps["Select BBW"]                  = '<M-C-Left>'
-
-let g:VM_maps["This Motion h"]               = '<C-h>'
-let g:VM_maps["This Motion l"]               = '<C-l>'
-let g:VM_maps["This Select l"]               = '<M-Right>'
-let g:VM_maps["This Select h"]               = '<M-Left>'
-```
-
-Insert mode mappings:
-
-```vim
-let g:VM_maps["I Arrow w"]                   = '<C-Right>'
-let g:VM_maps["I Arrow b"]                   = '<C-Left>'
-let g:VM_maps["I Arrow W"]                   = '<C-S-Right>'
-let g:VM_maps["I Arrow B"]                   = '<C-S-Left>'
-let g:VM_maps["I Arrow ge"]                  = '<C-Up>'
-let g:VM_maps["I Arrow e"]                   = '<C-Down>'
-let g:VM_maps["I Arrow gE"]                  = '<C-S-Up>'
-let g:VM_maps["I Arrow E"]                   = '<C-S-Down>'
-let g:VM_maps["I Left Arrow"]                = '<Left>'
-let g:VM_maps["I Right Arrow"]               = '<Right>'
-let g:VM_maps["I Up Arrow"]                  = '<Up>'
-let g:VM_maps["I Down Arrow"]                = '<Down>'
-let g:VM_maps["I Return"]                    = '<CR>'
-let g:VM_maps["I BS"]                        = '<BS>'
-let g:VM_maps["I Paste"]                     = '<C-v>'
-let g:VM_maps["I CtrlW"]                     = '<C-w>'
-let g:VM_maps["I CtrlD"]                     = '<C-d>'
-let g:VM_maps["I Del"]                       = '<Del>'
-let g:VM_maps["I CtrlA"]                     = '<C-a>'
-let g:VM_maps["I CtrlE"]                     = '<C-e>'
-let g:VM_maps["I CtrlB"]                     = '<C-b>'
-let g:VM_maps["I CtrlF"]                     = '<C-f>'
 ```
