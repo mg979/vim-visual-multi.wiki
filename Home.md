@@ -3,8 +3,7 @@
 
 **Important**: now VM has its own documentation in `help` format, please refer
 to that to learn to use the plugin. This wiki will be kept for screenshots but
-consider it outdated for everything else. I just can't maintain two
-documentations.
+consider it outdated for everything else.
 
 ----------------------------------------
 

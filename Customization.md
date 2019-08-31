@@ -55,15 +55,12 @@ That will create:
 nnoremap <Plug(VM-lhs)
 nmap <buffer><nowait><silent> lhs rhs
 ```
-
 Example:
-
 ```vim
 let g:VM_custom_commands = { '+': ":call b:VM_Selection.Edit.run_normal('<C-a>')\<cr>" }
 ```
-
-The advantage is that buffer mappings for your custom commands will be created on VM
-start, and removed on VM exit.
+The advantage is that buffer mappings for your custom commands will be created
+on VM start, and removed on VM exit.
 
 ----------------------------------------
 

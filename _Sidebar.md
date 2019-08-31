@@ -9,7 +9,6 @@
 
 [Cursor mode vs Extend mode](https://github.com/mg979/vim-visual-multi/wiki/1.-Cursor-mode-vs-Extend-mode)  
 [Starting VM](https://github.com/mg979/vim-visual-multi/wiki/2.-Starting-VM)  
-[Infoline](https://github.com/mg979/vim-visual-multi/wiki/3.-Infoline)  
 [Motions and Modes](https://github.com/mg979/vim-visual-multi/wiki/4.-Motions-and-Modes)  
 [Operators](https://github.com/mg979/vim-visual-multi/wiki/5.-Operators)  
 [Run commands on cursors](https://github.com/mg979/vim-visual-multi/wiki/Commands-at-cursors)  
@@ -17,6 +16,5 @@
 [Insert mode](https://github.com/mg979/vim-visual-multi/wiki/Insert-mode)  
 [Search](https://github.com/mg979/vim-visual-multi/wiki/Search)  
 [Highlight colors](https://github.com/mg979/vim-visual-multi/wiki/Highlight-colors)  
-[Miscellaneous commands](https://github.com/mg979/vim-visual-multi/wiki/Miscellaneous-commands)  
 [API](https://github.com/mg979/vim-visual-multi/wiki/Api)  
 [Credits](https://github.com/mg979/vim-visual-multi/wiki/Credits)  
