@@ -41,7 +41,7 @@ pictures for mappings.
 
 ### Master and test branches
 
-**Important**: The master branch could be behind the [test branch](https://github.com/mg979/vim-visual-multi/tree/test).  
+The master branch could be behind the [test branch](https://github.com/mg979/vim-visual-multi/tree/test).  
 **Currently recommended branch**: *master*
 
 To install VM with `vim-plug` using the test branch, add to your vimrc in the
@@ -50,9 +50,6 @@ plugs section:
 ```vim
 Plug 'mg979/vim-visual-multi', {'branch': 'test'}
 ```
-Nor the master or the test branch are bug free. There is also a `devel` branch
-but you shouldn't use it, unless otherwise advised.
-
 ----------------------------------------
 
 ### [Quick start](https://github.com/mg979/vim-visual-multi/wiki/Quick-start)
@@ -65,7 +62,7 @@ Some usage examples.
 
 There are a lot of new defined mappings: most of them are \<buffer\> mappings,
 that are unmapped when you exit VM mode. Mappings in this wiki aren't up always
-to date, especially in animated gifs.
+to date, especially in animated gifs cannot be trusted for mappings.
 
 **Pay attention**: VM uses its own leader (`g:VM_leader`), and in most pages,
 <kbd>leader-</kbd> is your `g:VM_leader` (default `\\`).
