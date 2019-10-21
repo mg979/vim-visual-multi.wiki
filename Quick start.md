@@ -5,16 +5,16 @@
 * [Statusline](#statusline)
 * [Cursor mode vs Extend mode](#cursor-mode-vs-extend-mode)
 * [Find operator](#find-operator)
-* [Undo/Redo](#undoredo)
 * [Using the mouse](#using-the-mouse)
 * [Working with visual selections](#working-with-visual-selections)
+* [Undo/Redo](#undoredo)
 
 <!-- vim-markdown-toc -->
 
 ----------------------------------------
 
-**Pay attention**: in this page as in others, <kbd>leader-</kbd> is your `g:VM_leader`
-(default `\\`).
+**Pay attention**: in this page as in others, <kbd>leader-</kbd> is your
+`g:VM_leader` (default `\\`). Also, don't trust the pics for mappings.
 
 ----------------------------------------
 
@@ -23,8 +23,8 @@
 ![Imgur](https://i.imgur.com/dknsjfb.gif)
 
 You can use keys <kbd>C-Down</kbd> / <kbd>C-Up</kbd> to add cursors vertically,
-then use motions to move cursors. Pressing <kbd>Tab</kbd> will switch to extend mode.
-Adding cursors vertically will skip shorter lines.  Note that you can add
+then use motions to move cursors. Pressing <kbd>Tab</kbd> will switch to extend
+mode. Adding cursors vertically will skip shorter lines.  Note that you can add
 cursors on empty lines when starting at column 1, but the highlight won't be
 showed in this case (it's a vim limitation as far as I know). You can use arrow
 keys in insert mode to move all cursors.
@@ -44,15 +44,17 @@ would have typed f\ to reposition cursors on the backslash.
 
 ### Select word or subword under cursor
 
-The basic mapping is <kbd>C-n</kbd>, it works from normal mode (selecting a whole word)
-or visual mode (selecting a subword, without word boundaries).
+The basic mapping is <kbd>C-n</kbd>, it works from normal mode (selecting
+a whole word) or visual mode (selecting characters, without word boundaries).
 
-With <kbd>Shift-Arrows</kbd> you can start selecting left or right, without
-adding a pattern, then use <kbd>]</kbd> or <kbd>C-n</kbd> to find next.
+You can also start selecting characters with <kbd>Shift-Arrows</kbd>. Note that
+this doesn't add a pattern yet.
 
-You cam replace <kbd>C-n</kbd> with <kbd>C-d</kbd>, if you feel more
+Once VM is active, you can press <kbd>n</kbd> to get the next occurrence,
+<kbd>N</kbd> to get the previous one.
+
+You can replace <kbd>C-n</kbd> with <kbd>C-d</kbd>, if you feel more
 confortable wtih it.
-
 ```vim
 let g:VM_maps = {}
 let g:VM_maps['Find Under']         = '<C-d>'           " replace C-n
@@ -61,15 +63,14 @@ let g:VM_maps['Find Subword Under'] = '<C-d>'           " replace visual C-n
 
 ![Imgur](https://i.imgur.com/RUxlgYo.gif)
 
-Here I use <kbd>S-Right</kbd> to select part of a word, then <kbd>C-n</kbd> to
-find next occurrences of that pattern, <kbd>C-s</kbd> to skip them,
-<kbd>Q</kbd> to remove a region. You can also use <kbd>]</kbd> and
-<kbd>q</kbd>, instead of <kbd>C-n</kbd>/<kbd>C-s</kbd>.
+Here I use <kbd>S-Right</kbd> to select part of a word, then <kbd>n</kbd> to
+find next occurrences of that pattern, <kbd>q</kbd> to skip them,
+<kbd>Q</kbd> to remove a region.
 
 <kbd>C-n</kbd> will select a word with word boundaries, unless pressed on an
-existing selection as in the case shown in the picture. Also note that if you
-move to a different word with arrow keys and press <kbd>C-n</kbd> again, a new
-pattern will be added, and all of them will be selected.
+existing selection. Also note that if you move to a different word with arrow
+keys and press <kbd>C-n</kbd> again, a new pattern will be added, and all of
+them will be searched when pressing <kbd>n</kbd>.
 
 <kbd>C-n</kbd> can also be used in cursor mode, and it will expand all words
 under all cursors (as by using the [select operator](https://github.com/mg979/vim-visual-multi/wiki/5.-Operators#select-operator) by typing `siw`).
@@ -83,16 +84,16 @@ Starting case setting is your default one.
 
 You can also use these mappings, after VM has started:
 
-|                   |Action                |Equivalent      |
-|-------------------|----------------------|----------------|
-| <kbd>]</kbd>      | find next            |<kbd>C-n</kbd>  |
-| <kbd>[</kbd>      | find previous        |                |
-| <kbd>}</kbd>      | goto next            |                |
-| <kbd>{</kbd>      | goto previous        |                |
-| <kbd>q</kbd>      | skip and go to next  |<kbd>C-s</kbd>  |
-| <kbd>Q</kbd>      | remove region        |                |
-| <kbd>C-f</kbd>    | fast forward         |                |
-| <kbd>C-b</kbd>    | fast backward        |                |
+ Key               | Action
+-------------------|----------------------
+ <kbd>n</kbd>      | find next (same as <kbd>C-n</kbd>)
+ <kbd>N</kbd>      | find previous
+ <kbd>]</kbd>      | goto next
+ <kbd>[</kbd>      | goto previous
+ <kbd>q</kbd>      | skip and go to next
+ <kbd>Q</kbd>      | remove region
+ <kbd>C-f</kbd>    | fast forward (go to first region in next page)
+ <kbd>C-b</kbd>    | fast backward (go to first region in previous page)
 
 ----------------------------------------
 
@@ -129,16 +130,6 @@ paragraph, `mas` around a sentence, etc.
 
 ----------------------------------------
 
-### Undo/Redo
-
-This feature is not yet enabled by default: with it you can undo/redo changes
-made in VM, and the regions will be restored as well. You have to map the
-commands to make it work. See [Mappings](https://github.com/mg979/vim-visual-multi/wiki/Mappings#undo-and-redo).
-
-![Imgur](https://i.imgur.com/ZBWrTn4.gif)
-
-----------------------------------------
-
 ### Using the mouse
 
 You can enable some basic mouse mappings by setting:
@@ -166,3 +157,15 @@ Using the mouse can be useful in certain cases (eg. quick
 ### [Working with visual selections](https://github.com/mg979/vim-visual-multi/wiki/Visual)
 
 This page explains how to create cursors or selections from visual mode.
+
+----------------------------------------
+
+### Undo/Redo
+
+This feature is not yet enabled by default: with it you can undo/redo changes
+made in VM, and the regions will be restored as well. You have to map the
+commands to make it work.
+See [Mappings](https://github.com/mg979/vim-visual-multi/wiki/Mappings#undo-and-redo).
+
+![Imgur](https://i.imgur.com/ZBWrTn4.gif)
+

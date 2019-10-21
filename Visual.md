@@ -9,7 +9,8 @@ As usual, <kbd>leader-</kbd> is your `g:VM_leader` (default `\\`).
 |                       |                         |
 |-----------------------|-------------------------|
 | <kbd>leader-a</kbd>	| add visual selection    |
-| <kbd>leader-s</kbd>	| remove visual selection |
+| <kbd>leader-s</kbd>	| subtract visual selection |
+| <kbd>leader-r</kbd>	| reduce to visual selection |
 | <kbd>leader-c</kbd>	| create cursors column   |
 
 When adding regions, depending on the type of visual selection, different types
