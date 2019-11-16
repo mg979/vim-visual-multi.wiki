@@ -3,8 +3,6 @@
 [Intro](https://github.com/mg979/vim-visual-multi/wiki/Home)  
 [Quick start](https://github.com/mg979/vim-visual-multi/wiki/Quick-start)  
 [Mappings](https://github.com/mg979/vim-visual-multi/wiki/Mappings)  
-[Customization](https://github.com/mg979/vim-visual-multi/wiki/Customization)  
-[Troubleshooting](https://github.com/mg979/vim-visual-multi/wiki/Troubleshooting)  
 [Latest changes](https://github.com/mg979/vim-visual-multi/wiki/Latest-changes)
 
 [Cursor mode vs Extend mode](https://github.com/mg979/vim-visual-multi/wiki/1.-Cursor-mode-vs-Extend-mode)  
@@ -14,7 +12,5 @@
 [Run commands on cursors](https://github.com/mg979/vim-visual-multi/wiki/Commands-at-cursors)  
 [Special commands](https://github.com/mg979/vim-visual-multi/wiki/Special-commands)  
 [Insert mode](https://github.com/mg979/vim-visual-multi/wiki/Insert-mode)  
-[Search](https://github.com/mg979/vim-visual-multi/wiki/Search)  
 [Highlight colors](https://github.com/mg979/vim-visual-multi/wiki/Highlight-colors)  
-[API](https://github.com/mg979/vim-visual-multi/wiki/Api)  
 [Credits](https://github.com/mg979/vim-visual-multi/wiki/Credits)  
