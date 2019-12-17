@@ -3,7 +3,6 @@
 [Intro](https://github.com/mg979/vim-visual-multi/wiki/Home)  
 [Quick start](https://github.com/mg979/vim-visual-multi/wiki/Quick-start)  
 [Mappings](https://github.com/mg979/vim-visual-multi/wiki/Mappings)  
-[Latest changes](https://github.com/mg979/vim-visual-multi/wiki/Latest-changes)
 
 [Cursor mode vs Extend mode](https://github.com/mg979/vim-visual-multi/wiki/1.-Cursor-mode-vs-Extend-mode)  
 [Starting VM](https://github.com/mg979/vim-visual-multi/wiki/2.-Starting-VM)  

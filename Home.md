@@ -69,10 +69,3 @@ to date, especially in animated gifs cannot be trusted for mappings.
 
 More about mappings [here](https://github.com/mg979/vim-visual-multi/wiki/Mappings)
 
-----------------------------------------
-
-#### [Customization](https://github.com/mg979/vim-visual-multi/wiki/Customization)
-
-----------------------------------------
-
-#### [Troubleshooting](https://github.com/mg979/vim-visual-multi/wiki/Troubleshooting)

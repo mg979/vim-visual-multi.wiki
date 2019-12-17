@@ -100,7 +100,9 @@ Mostly functions that affect all regions at once.
 |update_highlight()||
 |update_and_select_region(...)|select region at cursor or at given position|
 |change_mode()|alternate cursor/extend mode|
-|new_cursor()|create a cursor|
+|cursor_mode()|force cursor mode|
+|extend_mode()|force extend mode|
+|new_cursor()|create a cursor at current position|
 |new_region(...)|from current yank marks, or by given positions/offsets|
 |select_region(index)|select region at index|
 |select_region_at_pos(pos)|.. or at position/offset|
@@ -108,5 +110,5 @@ Mostly functions that affect all regions at once.
 |regions_text()|a list with regions contents|
 |lines_with_regions(reverse)|a dict: {lnum: [regions], ...}|
 |one_region_per_line()|remove all regions after the first one for each line|
-|split_lines()|force one region per line|
+|split_lines()|split regions that span multiple lines at end of line|
 |merge_regions()|merge overlapping regions|
