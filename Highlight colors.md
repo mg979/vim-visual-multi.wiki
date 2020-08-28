@@ -22,17 +22,19 @@ If you want to change theme, run:
 
     :VMTheme
 
-To relink VM highlight groups: >
+To relink VM highlight groups:
 
     let g:VM_Mono_hl   = 'DiffText'
     let g:VM_Extend_hl = 'DiffAdd'
     let g:VM_Cursor_hl = 'Visual'
     let g:VM_Insert_hl = 'DiffChange'
 
-`g:VM_Mono_hl  `  is the highlight in cursor mode
-`g:VM_Extend_hl`  ,, in extend mode (the selections)
-`g:VM_Cursor_hl`  ,, in extend mode (the cursors)
-`g:VM_Insert_hl`  ,, in insert mode (the virtual cursors)
+|||
+|-|-|
+|`g:VM_Mono_hl  ` |  highlight in cursor mode |
+|`g:VM_Extend_hl` |  highlight in extend mode (the selections) |
+|`g:VM_Cursor_hl` |  highlight in extend mode (the cursors) |
+|`g:VM_Insert_hl` |  highlight in insert mode (the virtual cursors) |
 
 ----------------------------------------
 
@@ -53,7 +55,7 @@ Where 'value' is either:
 * `red`
 * a full highlight command (read `help :hi`), e.g.:
     ```
-    let g:VM_highlight_matches = 'hi Search ctermfg=228 cterm=underline'
+    let g:VM_highlight_matches = 'hi! Search ctermfg=228 cterm=underline'
     let g:VM_highlight_matches = 'hi! link Search PmenuSel'
     ```
 * an empty string if you want the normal `Search` highlight
@@ -70,9 +72,7 @@ There are some themes ready for use, these are samples:
     * ![Imgur](https://i.imgur.com/soFkePz.gif)
 * iceblue
     * ![Imgur](https://i.imgur.com/Bgvs8eh.gif)
-* purplegray (purple-gray, with seoul)
-    * ![Imgur](https://i.imgur.com/Es8AeAJ.gif) 
-* purplegray (with space-vim-dark)
+* purplegray
     * ![Imgur](https://i.imgur.com/dqnShZ2.gif)
 * spacegray
     * ![Imgur](https://i.imgur.com/aZYiQTZ.gif) 
@@ -81,7 +81,9 @@ There are some themes ready for use, these are samples:
 * nord
     * ![Imgur](https://i.imgur.com/fDVDdce.gif) 
 * neon
-    * ![Imgur](https://i.imgur.com/kJ0bjGI.gif) 
+    * ![Imgur](https://i.imgur.com/kJ0bjGI.gif)
+* paper
+    * ![Imgur](https://i.imgur.com/WJi29Im.gif)
 
 There are also some for light color schemes, but they could be better.
 
